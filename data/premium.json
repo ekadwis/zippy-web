@@ -1,0 +1,205 @@
+[
+  {
+    "id": 15,
+    "nama": "Canva PRO EDU",
+    "slug": "canva-pro-edu",
+    "icon": "🎨",
+    "deskripsi": "Akses resmi tim AEZ Team (Canva PRO EDU) invite via email. Semua template, elemen, brand kit, dan fitur pro terbuka!",
+    "custom_order_page": "canva.html",
+    "is_active": true,
+    "durasi": [
+      { "label": "1 Bulan (Garansi 25-30 Hari)", "durasi_hari": 30, "harga": 3000 },
+      { "label": "3 Bulan (Garansi Penuh)", "durasi_hari": 90, "harga": 6000 },
+      { "label": "6 Bulan (Garansi Penuh)", "durasi_hari": 180, "harga": 10000 },
+      { "label": "12 Bulan / 1 Tahun (Best Deal)", "durasi_hari": 365, "harga": 15000 }
+    ]
+  },
+  {
+    "id": 1,
+    "nama": "Netflix",
+    "slug": "netflix",
+    "icon": "🎬",
+    "deskripsi": "Streaming film & series premium kualitas UHD 4K",
+    "is_active": true,
+    "durasi": [
+      { "label": "3 Hari - Shared 1 User", "durasi_hari": 3, "harga": 9000 },
+      { "label": "1P1U 7 Hari (🔥 Promo Spesial)", "durasi_hari": 7, "harga": 10000 },
+      { "label": "1 Minggu - Shared 1 User", "durasi_hari": 7, "harga": 14000 },
+      { "label": "2 Minggu - Shared 1 User", "durasi_hari": 14, "harga": 23000 },
+      { "label": "1 Bulan - Shared 1 User", "durasi_hari": 30, "harga": 40000 },
+      { "label": "3 Bulan - Shared 1 User", "durasi_hari": 90, "harga": 110000 },
+      { "label": "6 Bulan - Shared 1 User", "durasi_hari": 180, "harga": 210000 },
+      { "label": "12 Bulan - Shared 1 User", "durasi_hari": 365, "harga": 400000 }
+    ]
+  },
+  {
+    "id": 14,
+    "nama": "Gemini PRO",
+    "slug": "gemini-pro",
+    "icon": "🤖",
+    "deskripsi": "Model AI cerdas Google untuk coding, riset, dan analisis data.",
+    "is_active": true,
+    "durasi": [
+      { "label": "6 Bulan (🔥 Promo Spesial)", "durasi_hari": 180, "harga": 50000 }
+    ]
+  },
+  {
+    "id": 2,
+    "nama": "Spotify",
+    "slug": "spotify",
+    "icon": "🎵",
+    "deskripsi": "Musik tanpa iklan, download offline, kualitas audio tinggi",
+    "is_active": true,
+    "durasi": [
+      { "label": "1 Bulan - Family", "durasi_hari": 30, "harga": 20000 },
+      { "label": "1 Bulan - Individual", "durasi_hari": 30, "harga": 25000 },
+      { "label": "3 Bulan - Family", "durasi_hari": 90, "harga": 55000 },
+      { "label": "3 Bulan - Individual", "durasi_hari": 90, "harga": 70000 },
+      { "label": "6 Bulan - Family", "durasi_hari": 180, "harga": 100000 },
+      { "label": "6 Bulan - Individual", "durasi_hari": 180, "harga": 130000 },
+      { "label": "12 Bulan - Family", "durasi_hari": 365, "harga": 180000 },
+      { "label": "12 Bulan - Individual", "durasi_hari": 365, "harga": 240000 }
+    ]
+  },
+  {
+    "id": 3,
+    "nama": "YouTube Premium",
+    "slug": "youtube",
+    "icon": "▶️",
+    "deskripsi": "Tanpa iklan + background play + YouTube Music",
+    "is_active": true,
+    "durasi": [
+      { "label": "1 Bulan - Family", "durasi_hari": 30, "harga": 10000 },
+      { "label": "1 Bulan - Individual", "durasi_hari": 30, "harga": 15000 },
+      { "label": "2 Bulan - Family", "durasi_hari": 60, "harga": 18000 }
+    ]
+  },
+  {
+    "id": 13,
+    "nama": "CapCut",
+    "slug": "capcut",
+    "icon": "✂️",
+    "deskripsi": "Editing video premium, efek eksklusif & template viral",
+    "is_active": true,
+    "durasi": [
+      { "label": "1 Minggu - Private", "durasi_hari": 7, "harga": 20000 },
+      { "label": "1 Bulan - Private", "durasi_hari": 30, "harga": 50000 }
+    ]
+  },
+  {
+    "id": 4,
+    "nama": "HBO Max",
+    "slug": "hbo-max",
+    "icon": "🎭",
+    "deskripsi": "Streaming film & series eksklusif HBO",
+    "is_active": true,
+    "durasi": [
+      { "label": "1 Bulan - Shared Ultimate", "durasi_hari": 30, "harga": 25000 },
+      { "label": "1 Bulan - Standard Private", "durasi_hari": 30, "harga": 65000 },
+      { "label": "1 Bulan - Ultimate Private", "durasi_hari": 30, "harga": 110000 },
+      { "label": "3 Bulan - Shared Ult (Renew)", "durasi_hari": 90, "harga": 70000 },
+      { "label": "6 Bulan - Shared Ult (Renew)", "durasi_hari": 180, "harga": 130000 },
+      { "label": "12 Bulan - Shared Ult (Renew)", "durasi_hari": 365, "harga": 240000 }
+    ]
+  },
+  {
+    "id": 5,
+    "nama": "Viu",
+    "slug": "viu",
+    "icon": "📺",
+    "deskripsi": "Drama Asia & Korea terlengkap",
+    "is_active": true,
+    "durasi": [
+      { "label": "1 Bulan - Private", "durasi_hari": 30, "harga": 5000 },
+      { "label": "1 Bulan - Private Anti Limit", "durasi_hari": 30, "harga": 7000 },
+      { "label": "6 Bulan - Private", "durasi_hari": 180, "harga": 20000 },
+      { "label": "6 Bulan - Private Anti Limit", "durasi_hari": 180, "harga": 25000 },
+      { "label": "12 Bulan - Private", "durasi_hari": 365, "harga": 30000 },
+      { "label": "12 Bulan - Private Anti Limit", "durasi_hari": 365, "harga": 38000 }
+    ]
+  },
+  {
+    "id": 6,
+    "nama": "Vidio",
+    "slug": "vidio",
+    "icon": "🎞️",
+    "deskripsi": "Streaming lokal Indonesia & olahraga",
+    "is_active": true,
+    "durasi": [
+      { "label": "1 Bulan - Platinum Private (All Dev)", "durasi_hari": 30, "harga": 42000 },
+      { "label": "2 Bulan - Platinum Private (All Dev)", "durasi_hari": 60, "harga": 80000 },
+      { "label": "3 Bulan - Platinum Private (All Dev)", "durasi_hari": 90, "harga": 117000 },
+      { "label": "12 Bulan - Platinum Private (TV Only)", "durasi_hari": 365, "harga": 25000 }
+    ]
+  },
+  {
+    "id": 7,
+    "nama": "WeTV",
+    "slug": "wetv",
+    "icon": "🀄",
+    "deskripsi": "Drama China & Asia populer",
+    "is_active": true,
+    "durasi": [
+      { "label": "1 Bulan - Shared", "durasi_hari": 30, "harga": 15000 },
+      { "label": "1 Bulan - Private", "durasi_hari": 30, "harga": 35000 },
+      { "label": "3 Bulan - Shared", "durasi_hari": 90, "harga": 35000 },
+      { "label": "3 Bulan - Private", "durasi_hari": 90, "harga": 90000 },
+      { "label": "12 Bulan - Shared", "durasi_hari": 365, "harga": 60000 }
+    ]
+  },
+  {
+    "id": 8,
+    "nama": "iQIYI",
+    "slug": "iqiyi",
+    "icon": "🎬",
+    "deskripsi": "Streaming drama Asia & anime",
+    "is_active": true,
+    "durasi": [
+      { "label": "1 Bulan - Shared Standard", "durasi_hari": 30, "harga": 10000 },
+      { "label": "1 Bulan - Shared Premium", "durasi_hari": 30, "harga": 12000 },
+      { "label": "1 Bulan - Shared Anti Limit", "durasi_hari": 30, "harga": 18000 },
+      { "label": "1 Bulan - Private Standard", "durasi_hari": 30, "harga": 40000 },
+      { "label": "3 Bulan - Shared Standard", "durasi_hari": 90, "harga": 22000 },
+      { "label": "12 Bulan - Shared Standard", "durasi_hari": 365, "harga": 45000 }
+    ]
+  },
+  {
+    "id": 9,
+    "nama": "Youku",
+    "slug": "youku",
+    "icon": "🎬",
+    "deskripsi": "Streaming drama & variety show China",
+    "is_active": true,
+    "durasi": [
+      { "label": "1 Bulan - Shared", "durasi_hari": 30, "harga": 10000 },
+      { "label": "1 Bulan - Private", "durasi_hari": 30, "harga": 40000 },
+      { "label": "3 Bulan - Shared", "durasi_hari": 90, "harga": 22000 },
+      { "label": "12 Bulan - Shared", "durasi_hari": 365, "harga": 45000 }
+    ]
+  },
+  {
+    "id": 10,
+    "nama": "Loklok",
+    "slug": "loklok",
+    "icon": "🎥",
+    "deskripsi": "Streaming film & drama subtitle Indonesia",
+    "is_active": true,
+    "durasi": [
+      { "label": "1 Bulan - Shared Basic", "durasi_hari": 30, "harga": 25000 },
+      { "label": "1 Bulan - Shared Standard", "durasi_hari": 30, "harga": 35000 },
+      { "label": "1 Bulan - Private Basic", "durasi_hari": 30, "harga": 55000 },
+      { "label": "1 Bulan - Private Standard", "durasi_hari": 30, "harga": 75000 }
+    ]
+  },
+  {
+    "id": 11,
+    "nama": "Apple Music",
+    "slug": "apple-music",
+    "icon": "🍎",
+    "deskripsi": "Musik premium lossless ekosistem Apple",
+    "is_active": true,
+    "durasi": [
+      { "label": "1 Bulan - Family", "durasi_hari": 30, "harga": 12000 }
+    ]
+  }
+]

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sosmed Boost &amp; Growth — Zippy Store</title>
+  <meta name="description" content="Suntik followers, likes, views Instagram, TikTok, dan YouTube dengan kalkulator harga mandiri (Single & Massal s/d 50 link) di Zippy Store.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="sosmed">
+
+  <div id="site-navbar"></div>
+
+  <!-- HERO -->
+  <header class="section text-center" style="padding-top:140px;padding-bottom:30px">
+    <div class="container">
+      <div class="d-inline-flex align-items-center gap-2 mb-3 reveal">
+        <span class="badge-sosmed">⚡ PANEL SMM TERVERIFIKASI</span>
+        <span class="badge-trust">🛡️ 100% Aman Tanpa Password</span>
+      </div>
+      <h1 class="fw-bold reveal">
+        Social Media Growth <span class="text-grad-emerald">&amp; Kalkulator SMM</span>
+      </h1>
+      <p class="text-muted-2 reveal mx-auto" style="max-width:680px">
+        Optimasi interaksi sosial media dengan transparan. Mendukung <strong>Pemesanan Tunggal</strong> maupun <strong>Orderan Massal (Hingga 50 Target Sekaligus)</strong> — hitung biaya otomatis lalu kirim nota pesanan ke WhatsApp!
+      </p>
+    </div>
+  </header>
+
+  <!-- FEATURE STRIP SOSMED -->
+  <section class="pt-0 pb-4">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-6 col-md-3 reveal">
+          <div class="zp-card p-3 text-center" style="background:#fdf4ff">
+            <div style="font-size:26px;margin-bottom:6px">🔒</div>
+            <h6 class="mb-1 fw-bold" style="font-size:14px">Tanpa Password</h6>
+            <p class="text-muted-2 mb-0" style="font-size:12px">Hanya butuh link postingan / username</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal">
+          <div class="zp-card p-3 text-center" style="background:#fdf4ff">
+            <div style="font-size:26px;margin-bottom:6px">📋</div>
+            <h6 class="mb-1 fw-bold" style="font-size:14px">Mendukung Massal</h6>
+            <p class="text-muted-2 mb-0" style="font-size:12px">Order s/d 50 link/akun sekali klik</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal">
+          <div class="zp-card p-3 text-center" style="background:#fdf4ff">
+            <div style="font-size:26px;margin-bottom:6px">📱</div>
+            <h6 class="mb-1 fw-bold" style="font-size:14px">Bayar Praktis QRIS</h6>
+            <p class="text-muted-2 mb-0" style="font-size:12px">Dana, GoPay, OVO, ShopeePay, BCA, Mandiri</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal">
+          <div class="zp-card p-3 text-center" style="background:#fdf4ff">
+            <div style="font-size:26px;margin-bottom:6px">🛡️</div>
+            <h6 class="mb-1 fw-bold" style="font-size:14px">Garansi Refill</h6>
+            <p class="text-muted-2 mb-0" style="font-size:12px">Refill 21 hari jika drop &gt; 40%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN ORDER SECTION -->
+  <section class="section pt-0" id="orderSection">
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+
+        <!-- KOLOM KIRI: KALKULATOR & FORM PEMESANAN -->
+        <div class="col-12 col-lg-7">
+          <div class="zp-card p-4 p-md-5 reveal h-100">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <span class="badge bg-primary px-3 py-2 text-white fw-bold">KALKULATOR &amp; FORM ORDER</span>
+              <div class="btn-group btn-group-sm" role="group">
+                <button type="button" class="btn btn-dark active" id="tabSingle">Single Order</button>
+                <button type="button" class="btn btn-outline-dark" id="tabMass">⚡ Order Massal (Max 50)</button>
+              </div>
+            </div>
+
+            <h2 class="h4 mb-1" id="formTitle">Pesan Layanan Sosmed</h2>
+            <p class="text-muted-2 small mb-4" id="formSubtitle">Pilih layanan, tentukan jumlah (otomatis hitung harga tier), dan konfirmasi via WhatsApp.</p>
+
+            <form id="sosmedOrderForm">
+              <input type="hidden" id="is_mass" value="0">
+
+              <!-- 1. Platform -->
+              <div class="mb-3">
+                <label class="form-label fw-semibold small" for="platform">1. Pilih Platform</label>
+                <select id="platform" class="form-select">
+                  <option value="">— Pilih Platform —</option>
+                </select>
+              </div>
+
+              <!-- 2. Layanan -->
+              <div class="mb-3">
+                <label class="form-label fw-semibold small" for="layanan">2. Pilih Kategori Layanan</label>
+                <select id="layanan" class="form-select" disabled>
+                  <option value="">— Pilih platform terlebih dahulu —</option>
+                </select>
+              </div>
+
+              <!-- SINGLE FIELDS -->
+              <div id="singleFields">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small" for="jumlah">3. Jumlah Pesanan</label>
+                  <div class="input-group">
+                    <input type="number" id="jumlah" class="form-control" placeholder="Contoh: 1000" min="50">
+                    <span class="input-group-text" id="unitText">pcs / views</span>
+                  </div>
+                  <div class="form-text text-muted-2" id="rangeHint">Pilih layanan untuk melihat batas min/max order.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small" for="target">4. Target (Link Postingan / Video / Username)</label>
+                  <input type="text" id="target" class="form-control" placeholder="https://vt.tiktok.com/... atau @username">
+                  <div class="form-text text-muted-2">
+                    • Untuk <strong>Followers / Subscribers</strong>: Masukkan link profil atau username (contoh: <code>@akunsaya</code>).<br>
+                    • Untuk <strong>Likes &amp; Views</strong>: Masukkan link video/postingan langsung.
+                  </div>
+                </div>
+              </div>
+
+              <!-- MASS FIELDS -->
+              <div id="massFields" style="display:none">
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label class="form-label fw-semibold small mb-0" for="mass_input">3. Masukkan Daftar Target &amp; Jumlah (1 Baris = 1 Target)</label>
+                    <span class="badge bg-secondary font-monospace" id="massCounter">0 / 50 Baris</span>
+                  </div>
+                  <textarea id="mass_input" class="form-control font-monospace" rows="6" placeholder="Format: link|jumlah&#10;Contoh:&#10;https://vt.tiktok.com/ZSpDaGD7t/|1000&#10;https://vt.tiktok.com/ZSpDaGD7x/|5000&#10;https://www.tiktok.com/@user/video/123|10000"></textarea>
+                  <div class="form-text text-muted-2">
+                    Format penulisan per baris: <code>link_atau_username|jumlah</code> (dipisahkan tanda <strong>|</strong> atau spasi). Maksimal <strong>50 target</strong> sekali kirim.
+                  </div>
+                </div>
+
+                <div id="massPreviewBox" class="p-3 bg-light rounded border mb-3 small" style="display:none">
+                  <div class="fw-bold mb-1 text-dark">Ringkasan Validasi Massal:</div>
+                  <div id="massPreviewContent" class="text-muted-2"></div>
+                </div>
+              </div>
+
+              <!-- Catatan Opsional -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold small" for="catatan_buyer">5. Catatan Tambahan <span class="text-muted fw-normal">(Opsional)</span></label>
+                <input type="text" id="catatan_buyer" class="form-control" placeholder="Contoh: Mohon info QRIS pembayarannya kak">
+              </div>
+
+              <!-- Live Summary Box -->
+              <div class="calc-result p-3 rounded-3 mb-4 text-center" style="background:#0f172a; color:#fff">
+                <div class="text-muted-2 small mb-1" style="color:#cbd5e1!important">Total Biaya Pemesanan:</div>
+                <div class="h3 fw-bold text-success mb-1" id="livePrice">Rp 0</div>
+                <div class="small" style="color:#94a3b8" id="liveDetail">Silakan pilih layanan dan tentukan jumlah</div>
+              </div>
+
+              <div class="alert alert-danger" id="formError" style="display:none"></div>
+
+              <button type="submit" class="btn btn-accent w-100 py-3 fw-bold" id="btnSubmitOrder" style="background:#25D366;color:#18181b">
+                💬 Pesan &amp; Bayar via WhatsApp Admin
+              </button>
+            </form>
+
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: SYARAT & KETENTUAN -->
+        <div class="col-12 col-lg-5">
+          <div class="zp-card p-4 p-md-5 reveal h-100" style="background:#fcfbf9; border-left:4px solid #10b981">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="badge bg-dark px-3 py-2 text-white fw-bold">CATATAN &amp; SYARAT KETENTUAN</span>
+            </div>
+            <h3 class="h5 fw-bold mb-3">Wajib Dibaca Sebelum Order</h3>
+
+            <div class="d-flex flex-column gap-3 text-muted-2 small">
+              <div class="d-flex gap-3">
+                <div class="text-primary fs-5">📋</div>
+                <div>
+                  <strong class="text-dark">Fitur Order Massal:</strong><br>
+                  Bisa memasukkan hingga <strong>50 video/link/akun sekaligus</strong> dalam 1 kali nota WhatsApp. Sangat praktis untuk kreator atau agensi yang ingin boost banyak konten sekaligus.
+                </div>
+              </div>
+
+              <div class="d-flex gap-3">
+                <div class="text-primary fs-5">⏱️</div>
+                <div>
+                  <strong class="text-dark">Estimasi Waktu Pengerjaan:</strong><br>
+                  Proses pengerjaan maksimal <strong>1–6 hari kerja</strong> setelah pembayaran dikonfirmasi (sebagian besar views/likes masuk dalam hitungan menit hingga jam).
+                </div>
+              </div>
+
+              <div class="d-flex gap-3">
+                <div class="text-warning fs-5">⚠️</div>
+                <div>
+                  <strong class="text-dark">Lebih dari 6 Hari Belum Masuk?</strong><br>
+                  Jika dalam 6 hari order belum tuntas atau status macet, langsung hubungi admin WhatsApp untuk pengecekan tiket ke provider.
+                </div>
+              </div>
+
+              <div class="d-flex gap-3">
+                <div class="text-info fs-5">🌍</div>
+                <div>
+                  <strong class="text-dark">Kualitas Akun:</strong><br>
+                  Karakter akun adalah <strong>mix bule / internasional</strong>.
+                </div>
+              </div>
+
+              <div class="d-flex gap-3">
+                <div class="text-danger fs-5">🚫</div>
+                <div>
+                  <strong class="text-danger">DILARANG PRIVATE AKUN:</strong><br>
+                  Akun atau video <strong>tidak boleh di-private</strong> selama pesanan berlangsung. Akun yang di-private = <strong>NO GARANSI</strong> (order dianggap hangus oleh server).
+                </div>
+              </div>
+
+              <div class="d-flex gap-3">
+                <div class="text-success fs-5">🔄</div>
+                <div>
+                  <strong class="text-dark">Garansi Refill 21 Hari:</strong><br>
+                  Garansi refill berlaku <strong>21 hari</strong> sejak orderan masuk jika terjadi drop &gt; 40% (khusus layanan yang mendukung garansi).
+                </div>
+              </div>
+
+              <div class="d-flex gap-3">
+                <div class="text-success fs-5">💬</div>
+                <div>
+                  <strong class="text-dark">Bantuan &amp; Konsultasi:</strong><br>
+                  Jika ada kendala atau pertanyaan sebelum order, jangan ragu untuk hubungi admin:<br>
+                  <a href="https://wa.me/6285177838705" data-wa-direct target="_blank" rel="noopener" class="btn btn-sm btn-outline-success mt-2 fw-semibold">
+                    Hubungi Admin via WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="p-3 rounded bg-white border">
+              <h6 class="fw-bold mb-2 small text-dark">💡 Contoh Input Massal:</h6>
+              <code class="d-block small p-2 bg-light rounded text-dark mb-2">
+                https://vt.tiktok.com/xxxx1/|1000<br>
+                https://vt.tiktok.com/xxxx2/|2000<br>
+                https://vt.tiktok.com/xxxx3/|5000
+              </code>
+              <span class="small text-muted-2">Gunakan format di atas untuk submit banyak link sekaligus.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG HARGA & PAKET -->
+  <section class="section pt-0">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title reveal">Katalog Harga &amp; Paket Tertera</h2>
+        <p class="section-sub reveal mx-auto" style="max-width:620px">Klik tombol <strong>Pilih</strong> pada paket di bawah untuk mengisi kalkulator secara otomatis, atau ketik jumlah custom sesukamu!</p>
+      </div>
+
+      <div id="katalog-sosmed-mount"></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/default-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      const { escHtml, formatRupiah, formatNumber, buildWaUrl, loadData, initReveal, hitungHargaSosmed } = window.ZippyApp;
+      const store = await loadData(['pengaturan', 'sosmed']);
+      const waAdmin = (store.pengaturan && store.pengaturan.no_wa) || '6285177838705';
+      const platforms = ((store.sosmed && store.sosmed.platforms) || []).filter((p) => p.is_active !== false);
+
+      const layananMap = {};
+      platforms.forEach((p) => {
+        (p.layanans || []).forEach((l) => {
+          if (l.is_active === false) return;
+          const pSlug = String(p.slug || p.nama || '').toLowerCase();
+          const lName = String(l.nama || '').toLowerCase();
+          const isIgTtViews = (pSlug.includes('instagram') || pSlug.includes('tiktok')) && lName.includes('views');
+          layananMap[l.id] = {
+            ...l,
+            platform_id: p.id,
+            platform_nama: p.nama,
+            isIgTtViews
+          };
+        });
+      });
+
+      // Render Katalog
+      const katalogMount = document.getElementById('katalog-sosmed-mount');
+      katalogMount.innerHTML = platforms.map((p) => {
+        const activeLayanans = (p.layanans || []).filter((l) => l.is_active !== false && Array.isArray(l.pakets) && l.pakets.length > 0);
+        if (activeLayanans.length === 0) return '';
+
+        const cards = activeLayanans.map((lay) => {
+          const lLower = String(lay.nama).toLowerCase();
+          const unitLabel = lLower.includes('views') ? 'views' : (lLower.includes('likes') ? 'likes' : (lLower.includes('subs') ? 'subs' : 'folls'));
+          const rows = lay.pakets.map((pk) => `
+            <li class="d-flex justify-content-between align-items-center py-2" style="border-bottom:1px solid var(--zp-border)">
+              <span class="small">
+                <strong>${formatNumber(pk.jumlah)}</strong>
+                <span class="text-muted-2">${unitLabel}</span>
+              </span>
+              <span class="d-flex align-items-center gap-2">
+                <span class="text-grad fw-bold">${formatRupiah(pk.harga)}</span>
+                <button type="button" class="btn btn-sm btn-outline-accent py-1 px-2 btnPilihPaket"
+                        data-platform-id="${p.id}"
+                        data-layanan-id="${lay.id}"
+                        data-jumlah="${pk.jumlah}">Pilih</button>
+              </span>
+            </li>
+          `).join('');
+
+          return `
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="zp-card p-4 h-100 reveal d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h4 class="h6 mb-0 fw-bold">${escHtml(lay.nama)}</h4>
+                    ${lay.service_id ? `<span class="badge bg-light text-dark border font-monospace" style="font-size:10px">ID: ${escHtml(lay.service_id)}</span>` : ''}
+                  </div>
+                  <ul class="list-unstyled mb-3 mt-3">${rows}</ul>
+                </div>
+                <div class="text-muted-2 pt-2 border-top" style="font-size:11px">
+                  Min: ${formatNumber(lay.min_order)} · Max: ${formatNumber(lay.max_order)}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="mb-5">
+            <h3 class="h5 mb-3 reveal d-flex align-items-center gap-2">
+              <span class="badge badge-plat px-3 py-2 fs-6">${escHtml(p.nama)}</span>
+            </h3>
+            <div class="row g-4">${cards}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Form Elements
+      const tabSingle = document.getElementById('tabSingle');
+      const tabMass = document.getElementById('tabMass');
+      const isMassInp = document.getElementById('is_mass');
+      const singleFields = document.getElementById('singleFields');
+      const massFields = document.getElementById('massFields');
+      const massInput = document.getElementById('mass_input');
+      const massCounter = document.getElementById('massCounter');
+      const massPreviewBox = document.getElementById('massPreviewBox');
+      const massPreviewContent = document.getElementById('massPreviewContent');
+
+      const elPlat = document.getElementById('platform');
+      const elLay = document.getElementById('layanan');
+      const elJml = document.getElementById('jumlah');
+      const elTarget = document.getElementById('target');
+      const elCatatan = document.getElementById('catatan_buyer');
+      const elRange = document.getElementById('rangeHint');
+      const elPrice = document.getElementById('livePrice');
+      const elDetail = document.getElementById('liveDetail');
+      const elErr = document.getElementById('formError');
+      const elForm = document.getElementById('sosmedOrderForm');
+
+      // Populate platform dropdown
+      platforms.forEach((p) => {
+        elPlat.insertAdjacentHTML('beforeend', `<option value="${p.id}">${escHtml(p.nama)}</option>`);
+      });
+
+      tabSingle.addEventListener('click', () => {
+        tabSingle.classList.add('active', 'btn-dark');
+        tabSingle.classList.remove('btn-outline-dark');
+        tabMass.classList.remove('active', 'btn-dark');
+        tabMass.classList.add('btn-outline-dark');
+        isMassInp.value = '0';
+        singleFields.style.display = 'block';
+        massFields.style.display = 'none';
+        document.getElementById('formTitle').textContent = 'Pesan Layanan Sosmed';
+        document.getElementById('formSubtitle').textContent = 'Pilih layanan, tentukan jumlah (otomatis hitung harga tier), dan konfirmasi via WhatsApp.';
+        updateCalculation();
+      });
+
+      tabMass.addEventListener('click', () => {
+        tabMass.classList.add('active', 'btn-dark');
+        tabMass.classList.remove('btn-outline-dark');
+        tabSingle.classList.remove('active', 'btn-dark');
+        tabSingle.classList.add('btn-outline-dark');
+        isMassInp.value = '1';
+        singleFields.style.display = 'none';
+        massFields.style.display = 'block';
+        document.getElementById('formTitle').textContent = 'Order Sosmed Massal (Batch)';
+        document.getElementById('formSubtitle').textContent = 'Masukkan hingga 50 target konten/akun sekaligus. 1 Baris = 1 Target.';
+        updateCalculation();
+      });
+
+      elPlat.addEventListener('change', () => {
+        const pid = parseInt(elPlat.value, 10);
+        elLay.innerHTML = '<option value="">— Pilih Layanan —</option>';
+        if (!pid) {
+          elLay.disabled = true;
+          elRange.textContent = 'Pilih layanan untuk melihat batas min/max order.';
+          updateCalculation();
+          return;
+        }
+        const plat = platforms.find((p) => p.id === pid);
+        (plat ? plat.layanans : []).filter((l) => l.is_active !== false).forEach((l) => {
+          elLay.insertAdjacentHTML('beforeend', `<option value="${l.id}">${escHtml(l.nama)}</option>`);
+        });
+        elLay.disabled = false;
+        updateCalculation();
+      });
+
+      elLay.addEventListener('change', () => {
+        const lay = layananMap[elLay.value];
+        if (lay) {
+          elJml.min = lay.min_order;
+          elRange.innerHTML = `Batas per target: <strong>${formatNumber(lay.min_order)} – ${formatNumber(lay.max_order)}</strong> (bebas ketik jumlah custom, otomatis ikut rate tier terdekat)`;
+        } else {
+          elRange.textContent = 'Pilih layanan untuk melihat batas min/max order.';
+        }
+        updateCalculation();
+      });
+
+      elJml.addEventListener('input', updateCalculation);
+      massInput.addEventListener('input', () => {
+        const lines = massInput.value.split('\n').filter((l) => l.trim().length > 0);
+        massCounter.textContent = `${lines.length} / 50 Baris`;
+        massCounter.className = lines.length > 50 ? 'badge bg-danger font-monospace' : 'badge bg-secondary font-monospace';
+        updateCalculation();
+      });
+
+      function evaluateOrder() {
+        const lay = layananMap[elLay.value];
+        const isMass = parseInt(isMassInp.value, 10) === 1;
+        if (!lay) return { ok: false, empty: true, msg: 'Silakan pilih layanan terlebih dahulu' };
+
+        if (isMass) {
+          const raw = massInput.value.trim();
+          if (!raw) return { ok: false, empty: true, msg: 'Masukkan baris target massal (format: link|jumlah)' };
+          const lines = raw.split('\n').map((s) => s.trim()).filter(Boolean);
+          if (lines.length > 50) return { ok: false, msg: 'Maksimal 50 baris/target per sekali submit.' };
+
+          const items = [];
+          const errors = [];
+          let totalHarga = 0;
+          let totalJumlah = 0;
+
+          lines.forEach((line, idx) => {
+            const lineNo = idx + 1;
+            const parts = line.split(/[|,;\s]+/).filter(Boolean);
+            if (parts.length < 2) {
+              errors.push(`Baris #${lineNo}: Format salah. Gunakan format 'link|jumlah'.`);
+              return;
+            }
+            const qty = parseInt(parts[parts.length - 1], 10);
+            const tgt = parts.slice(0, -1).join(' ').trim();
+            if (!tgt || isNaN(qty)) {
+              errors.push(`Baris #${lineNo}: Target atau jumlah tidak valid.`);
+              return;
+            }
+            if (qty < lay.min_order || qty > lay.max_order) {
+              errors.push(`Baris #${lineNo}: Jumlah ${formatNumber(qty)} di luar batas (${formatNumber(lay.min_order)} – ${formatNumber(lay.max_order)}).`);
+              return;
+            }
+            const calc = hitungHargaSosmed(lay.pakets, qty, lay.isIgTtViews);
+            totalHarga += calc.harga;
+            totalJumlah += qty;
+            items.push({ line: lineNo, target: tgt, jumlah: qty, harga: calc.harga });
+          });
+
+          if (errors.length > 0) {
+            return { ok: false, msg: errors.slice(0, 4).join('<br>') + (errors.length > 4 ? '<br>...dan baris lainnya.' : '') };
+          }
+
+          return { ok: true, isMass: true, lay, items, totalHarga, totalJumlah };
+        } else {
+          const qty = parseInt(elJml.value, 10);
+          if (!qty || qty <= 0) return { ok: false, empty: true, msg: 'Silakan tentukan jumlah pesanan' };
+          if (qty < lay.min_order || qty > lay.max_order) {
+            return { ok: false, msg: `Jumlah harus antara ${formatNumber(lay.min_order)} – ${formatNumber(lay.max_order)}.` };
+          }
+          const calc = hitungHargaSosmed(lay.pakets, qty, lay.isIgTtViews);
+          return { ok: true, isMass: false, lay, jumlah: qty, harga: calc.harga, tier: calc.tier };
+        }
+      }
+
+      function updateCalculation() {
+        const res = evaluateOrder();
+        elErr.style.display = 'none';
+
+        if (!res.ok) {
+          massPreviewBox.style.display = 'none';
+          if (res.empty) {
+            elPrice.textContent = 'Rp 0';
+            elDetail.textContent = res.msg;
+          } else {
+            elPrice.textContent = 'Rp -';
+            elDetail.innerHTML = `<span class="text-warning">${res.msg}</span>`;
+          }
+          return;
+        }
+
+        if (res.isMass) {
+          elPrice.textContent = formatRupiah(res.totalHarga);
+          elDetail.textContent = `Order Massal: ${res.items.length} Target | Total Akumulasi: ${formatNumber(res.totalJumlah)} pcs`;
+          massPreviewBox.style.display = 'block';
+          massPreviewContent.innerHTML = res.items.slice(0, 5).map((it) =>
+            `<div>#${it.line} <code>${escHtml(it.target)}</code> &rarr; <strong>${formatNumber(it.jumlah)}</strong> (${formatRupiah(it.harga)})</div>`
+          ).join('') + (res.items.length > 5 ? `<div class="mt-1 fst-italic">...dan ${res.items.length - 5} target lainnya siap dikirim.</div>` : '');
+        } else {
+          massPreviewBox.style.display = 'none';
+          elPrice.textContent = formatRupiah(res.harga);
+          elDetail.textContent = `${formatNumber(res.jumlah)} ${res.lay.nama} — ${res.tier}`;
+        }
+      }
+
+      // Pilih Paket buttons
+      document.querySelectorAll('.btnPilihPaket').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabSingle.click();
+          elPlat.value = btn.dataset.platformId;
+          elPlat.dispatchEvent(new Event('change'));
+          elLay.value = btn.dataset.layananId;
+          elLay.dispatchEvent(new Event('change'));
+          elJml.value = btn.dataset.jumlah;
+          updateCalculation();
+          document.getElementById('orderSection').scrollIntoView({ behavior: 'smooth' });
+          elTarget.focus();
+        });
+      });
+
+      // Submit to WhatsApp
+      elForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = evaluateOrder();
+        if (!res.ok) {
+          elErr.innerHTML = res.msg;
+          elErr.style.display = 'block';
+          return;
+        }
+
+        const orderCode = 'ZP-SM-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+        const catatan = elCatatan.value.trim();
+        let waMsg = '';
+
+        if (res.isMass) {
+          const listStr = res.items.map((it) => `${it.line}. ${it.target} | ${formatNumber(it.jumlah)} (${formatRupiah(it.harga)})`).join('\n');
+          waMsg =
+            `*ORDER SOSMED MASSAL — ZIPPY STORE*\n` +
+            `Kode Slip: *#${orderCode}*\n` +
+            `Platform: ${res.lay.platform_nama}\n` +
+            `Layanan: *${res.lay.nama}*${res.lay.service_id ? ` (ID: ${res.lay.service_id})` : ''}\n` +
+            `Jumlah Target: ${res.items.length} Link/Akun\n` +
+            `Total Kuantitas: ${formatNumber(res.totalJumlah)}\n` +
+            `Total Tagihan: *${formatRupiah(res.totalHarga)}*\n\n` +
+            `*Daftar Target:*\n${listStr}\n` +
+            (catatan ? `\n*Catatan:* ${catatan}\n` : '') +
+            `\nHalo Admin Zippy Store, saya mau proses order massal di atas. Mohon info QRIS / rekening pembayarannya ya. Terima kasih!`;
+        } else {
+          const tgt = elTarget.value.trim();
+          if (!tgt) {
+            elErr.textContent = 'Harap isi Target (Link Postingan / Video / Username) terlebih dahulu.';
+            elErr.style.display = 'block';
+            elTarget.focus();
+            return;
+          }
+          waMsg =
+            `*ORDER SOSMED GROWTH — ZIPPY STORE*\n` +
+            `Kode Slip: *#${orderCode}*\n` +
+            `Platform: ${res.lay.platform_nama}\n` +
+            `Layanan: *${res.lay.nama}*${res.lay.service_id ? ` (ID: ${res.lay.service_id})` : ''}\n` +
+            `Target: ${tgt}\n` +
+            `Jumlah: *${formatNumber(res.jumlah)}*\n` +
+            `Total Harga: *${formatRupiah(res.harga)}*\n` +
+            (catatan ? `Catatan: ${catatan}\n` : '') +
+            `\nHalo Admin Zippy Store, saya mau pesan layanan sosmed di atas. Mohon info QRIS / rekening pembayarannya ya. Terima kasih!`;
+        }
+
+        elErr.style.display = 'none';
+        window.open(buildWaUrl(waAdmin, waMsg), '_blank');
+      });
+
+      initReveal();
+    })();
+  </script>
+</body>
+</html>

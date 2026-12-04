@@ -1,0 +1,1635 @@
+/* ==========================================================================
+   ZIPPY STORE (zippystore.my.id) — NEO-BRUTALIST LIGHT / CHUNKY POP DESIGN SYSTEM
+   Anti-AI Slop: Hard Drop Shadows, Solid 2px Borders, Light Zinc Canvas
+   Functional Accents: Amber/Orange (Joki), Mint/Cyan (App), Lavender (Sosmed)
+   ========================================================================== */
+
+:root {
+  /* Canvas & Dark Inks (Clean Zinc Light) */
+  --zp-bg: #fafafa;
+  --zp-bg-white: #ffffff;
+  --zp-bg-card: #ffffff;
+  --zp-bg-subtle: #f4f4f5;
+  --zp-ink: #18181b;
+  --zp-ink-2: #3f3f46;
+  --zp-ink-muted: #71717a;
+  --zp-border-solid: #18181b;
+
+  /* Hard Drop Shadow Presets */
+  --shadow-sm: 2px 2px 0px 0px #18181b;
+  --shadow-md: 3px 3px 0px 0px #18181b;
+  --shadow-lg: 4px 4px 0px 0px #18181b;
+  --shadow-xl: 6px 6px 0px 0px #18181b;
+  --shadow-hover: 5px 5px 0px 0px #18181b;
+  --shadow-active: 0px 0px 0px 0px #18181b;
+
+  /* Functional Pillar Accents (Neo-Brutalist Chunky Pop) */
+  /* 1. Asistensi IT & Joki: Kuning Amber / Oranye Hangat */
+  --accent-joki: #fbbf24;
+  --accent-joki-dark: #d97706;
+  --accent-joki-light: #fef3c7;
+  --accent-joki-border: #18181b;
+
+  /* 2. Aplikasi Premium: Hijau Mint / Cyan Terang */
+  --accent-app: #6ee7b7;
+  --accent-app-dark: #059669;
+  --accent-app-light: #d1fae5;
+  --accent-app-border: #18181b;
+
+  /* 3. Kebutuhan Sosmed: Ungu Lavender Cerah */
+  --accent-sosmed: #c084fc;
+  --accent-sosmed-dark: #7e22ce;
+  --accent-sosmed-light: #f3e8ff;
+  --accent-sosmed-border: #18181b;
+
+  /* General Brand Accents */
+  --accent-main: #fde047; /* Chunky Pop Yellow */
+  --accent-cta: #4ade80;  /* WhatsApp Green */
+
+  /* Typography */
+  --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Base Reset & Core Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--zp-bg);
+  color: var(--zp-ink);
+  font-family: var(--font-body);
+  font-weight: 500;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Typography Headings */
+h1, h2, h3, h4, h5, h6,
+.section-title, .brand-text, .hero h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--zp-ink);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--zp-ink);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+a:hover {
+  color: var(--zp-ink);
+}
+
+p {
+  color: var(--zp-ink-2);
+}
+
+.text-muted-2 {
+  color: var(--zp-ink-muted) !important;
+}
+
+.text-muted-subtle {
+  color: #a1a1aa !important;
+}
+
+/* Neo-Brutalist Highlight / Gradients Replacement */
+.text-grad,
+.text-grad-amber,
+.text-grad-blue,
+.text-grad-emerald {
+  display: inline-block;
+  background: var(--accent-main);
+  color: var(--zp-ink) !important;
+  padding: 0 8px;
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  border-radius: 4px;
+}
+.text-grad-amber { background: var(--accent-joki); }
+.text-grad-blue { background: var(--accent-app); }
+.text-grad-emerald { background: var(--accent-sosmed); }
+
+/* Section Spacing */
+.section {
+  padding: 72px 0;
+  position: relative;
+}
+
+.section-title {
+  font-size: clamp(28px, 4vw, 42px);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.section-sub {
+  color: var(--zp-ink-2);
+  text-align: center;
+  font-size: 16px;
+  max-width: 640px;
+  margin: 0 auto 44px auto;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   NEO-BRUTALIST SOLID BADGES & STAMPS
+   ========================================================================== */
+.badge-est {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--accent-main);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  color: var(--zp-ink);
+  text-transform: uppercase;
+}
+
+.badge-trust {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--zp-bg-white);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  color: var(--zp-ink);
+}
+
+.badge-joki {
+  background: var(--accent-joki);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  color: var(--zp-ink);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.badge-app {
+  background: var(--accent-app);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  color: var(--zp-ink);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.badge-sosmed {
+  background: var(--accent-sosmed);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  color: var(--zp-ink);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.live-pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #16a34a;
+  border: 1px solid #18181b;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.3);
+}
+
+/* ==========================================================================
+   NAVIGATION BAR (NEO-BRUTALIST LIGHT)
+   ========================================================================== */
+.navbar {
+  padding: 14px 0;
+  transition: all 0.2s ease;
+  background: #ffffff !important;
+  border-bottom: 2px solid var(--zp-border-solid);
+}
+
+.navbar.scrolled {
+  box-shadow: 0 4px 0px 0px #18181b;
+}
+
+.navbar-brand {
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--zp-ink) !important;
+}
+
+.navbar-brand .brand-text {
+  letter-spacing: -0.03em;
+}
+
+.navbar-toggler {
+  border: 2px solid var(--zp-border-solid) !important;
+  background: var(--accent-main) !important;
+  box-shadow: 2px 2px 0px 0px #18181b;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+.navbar-toggler-icon {
+  filter: none !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(24, 24, 27, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.5' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+.navbar .nav-link {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--zp-ink) !important;
+  padding: 8px 14px !important;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navbar .nav-link:hover {
+  background: var(--zp-bg-subtle);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  transform: translate(-1px, -1px);
+}
+
+.navbar .nav-link.active {
+  background: var(--accent-main);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+}
+
+.nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--zp-border-solid);
+  display: inline-block;
+}
+.dot-amber { background: var(--accent-joki); }
+.dot-blue { background: var(--accent-app); }
+.dot-emerald { background: var(--accent-sosmed); }
+
+.btn-wa-nav {
+  background: var(--accent-cta);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  color: var(--zp-ink) !important;
+  font-weight: 800;
+  font-size: 13px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+.btn-wa-nav:hover {
+  background: #22c55e;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px 0px #18181b;
+}
+.btn-wa-nav:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-active);
+}
+
+/* ==========================================================================
+   BUTTONS (TACTILE CHUNKY NEO-BRUTALIST)
+   active:translate-x-[2px] active:translate-y-[2px] active:shadow-none
+   ========================================================================== */
+.btn {
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 14.5px;
+  padding: 10px 22px;
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-md);
+  transition: all 0.12s ease;
+  color: var(--zp-ink);
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-hover);
+  color: var(--zp-ink);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-active) !important;
+}
+
+.btn-accent {
+  background: var(--accent-main);
+  color: var(--zp-ink) !important;
+}
+.btn-accent:hover {
+  background: #fef08a;
+}
+
+.btn-outline-accent {
+  background: var(--zp-bg-white);
+  color: var(--zp-ink) !important;
+}
+.btn-outline-accent:hover {
+  background: var(--zp-bg-subtle);
+}
+
+.btn-wa-hero {
+  background: var(--accent-cta);
+  color: var(--zp-ink) !important;
+  font-size: 15px;
+}
+.btn-wa-hero:hover {
+  background: #22c55e;
+}
+
+/* ==========================================================================
+   HERO SECTION — NEO-BRUTALIST CHUNKY POP
+   Clean light canvas, bold typography, hard shadows, no blurry glows
+   ========================================================================== */
+.hero {
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  padding-top: 130px;
+  padding-bottom: 70px;
+  position: relative;
+  background: #fafafa;
+  border-bottom: 2px solid var(--zp-border-solid);
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--accent-main);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  color: var(--zp-ink);
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5.2vw, 56px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin-bottom: 22px;
+  color: var(--zp-ink);
+}
+
+.hero p.lead {
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: var(--zp-ink-2);
+  line-height: 1.65;
+  max-width: 700px;
+  margin: 0 auto 36px auto;
+  font-weight: 500;
+}
+
+/* Trust Strip / Metrics Strip */
+.trust-strip {
+  background: var(--zp-bg-white);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-lg);
+  border-radius: 12px;
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20px;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trust-item-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--accent-main);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.trust-item-text strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--zp-ink);
+  line-height: 1.2;
+}
+
+.trust-item-text span {
+  font-size: 12.5px;
+  color: var(--zp-ink-muted);
+}
+
+/* ==========================================================================
+   FORMAT "TIKET LAYANAN" / "ORDER SLIP" (CHUNKY NEO-BRUTALIST CARDS)
+   ========================================================================== */
+.zp-card {
+  background: var(--zp-bg-white);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-md);
+  border-radius: 12px;
+  transition: all 0.15s ease;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.zp-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Ticket Slip Container */
+.ticket-slip {
+  background: #ffffff;
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-lg);
+  border-radius: 14px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  transition: all 0.15s ease;
+}
+
+.ticket-slip:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Ticket Top Header Bar */
+.ticket-header {
+  padding: 16px 20px;
+  border-bottom: 2px solid var(--zp-border-solid);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ticket-joki .ticket-header { background: var(--accent-joki); }
+.ticket-app .ticket-header { background: var(--accent-app); }
+.ticket-sosmed .ticket-header { background: var(--accent-sosmed); }
+
+.ticket-id {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--zp-ink);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1.5px solid var(--zp-border-solid);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.ticket-body {
+  padding: 24px 20px;
+  flex-grow: 1;
+}
+
+/* Perforated Dashed Divider */
+.ticket-perforated {
+  position: relative;
+  border-top: 2px dashed var(--zp-border-solid);
+  padding: 16px 20px;
+  background: #fbfbfa;
+}
+
+/* Ticket Notch Cutouts */
+.ticket-notch-left,
+.ticket-notch-right {
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--zp-bg);
+  border: 2px solid var(--zp-border-solid);
+  border-radius: 50%;
+  z-index: 2;
+}
+.ticket-notch-left {
+  left: -11px;
+}
+.ticket-notch-right {
+  right: -11px;
+}
+
+/* Pillar Icon Box */
+.pillar-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 16px;
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+}
+.ticket-joki .pillar-icon-box { background: var(--accent-joki-light); }
+.ticket-app .pillar-icon-box { background: var(--accent-app-light); }
+.ticket-sosmed .pillar-icon-box { background: var(--accent-sosmed-light); }
+
+/* Feature Check List */
+.feature-check-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0 0;
+}
+.feature-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--zp-ink);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.feature-check-list .check-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  flex-shrink: 0;
+  border: 1.5px solid var(--zp-border-solid);
+  box-shadow: 1px 1px 0px 0px #18181b;
+}
+.ticket-joki .check-icon { background: var(--accent-joki); color: var(--zp-ink); }
+.ticket-app .check-icon { background: var(--accent-app); color: var(--zp-ink); }
+.ticket-sosmed .check-icon { background: var(--accent-sosmed); color: var(--zp-ink); }
+
+/* ==========================================================================
+   STATISTICS (CHUNKY POP TILES)
+   ========================================================================== */
+.stat-box {
+  background: var(--zp-bg-white);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-md);
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  transition: all 0.15s ease;
+  height: 100%;
+}
+.stat-box:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hover);
+}
+.stat-box .s-ico {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.stat-box .s-num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--zp-ink);
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+.stat-box .s-lbl {
+  color: var(--zp-ink-2);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   CARA PESAN (CHUNKY NUMBERED STEPS)
+   ========================================================================== */
+.step-card {
+  background: var(--zp-bg-white);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-md);
+  border-radius: 12px;
+  padding: 26px 22px;
+  height: 100%;
+  position: relative;
+  transition: all 0.15s ease;
+  overflow: hidden;
+}
+.step-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hover);
+}
+.step-card .s-no {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--accent-main);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--zp-ink);
+  margin-bottom: 16px;
+}
+.step-card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--zp-ink);
+}
+.step-card p {
+  color: var(--zp-ink-2);
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.55;
+}
+.step-card .s-bgnum {
+  position: absolute;
+  right: 8px;
+  top: -8px;
+  font-family: var(--font-display);
+  font-size: 88px;
+  font-weight: 900;
+  color: rgba(24, 24, 27, 0.05);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ==========================================================================
+   SECTION PERBANDINGAN HARGA & ALUR QRIS (TABEL MODULAR)
+   ========================================================================== */
+.modular-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-lg);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.modular-table th {
+  background: var(--accent-main);
+  border-bottom: 2px solid var(--zp-border-solid);
+  padding: 14px 18px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--zp-ink);
+  text-align: left;
+}
+.modular-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #e4e4e7;
+  font-size: 14px;
+  color: var(--zp-ink);
+}
+.modular-table tr:last-child td {
+  border-bottom: none;
+}
+.modular-table tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.payment-badges-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.badge-pay {
+  background: var(--zp-bg-white);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  color: var(--zp-ink);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   FAQ SECTION (NEO-BRUTALIST ACCORDION TILES)
+   ========================================================================== */
+.faq-card {
+  background: var(--zp-bg-white);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-md);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  transition: all 0.15s ease;
+}
+.faq-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-hover);
+}
+.faq-question {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--zp-ink);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.faq-question .q-tag {
+  background: var(--accent-main);
+  border: 1.5px solid var(--zp-border-solid);
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.faq-answer {
+  color: var(--zp-ink-2);
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+  padding-left: 32px;
+}
+
+/* ==========================================================================
+   FORMS & INPUTS (NEO-BRUTALIST SOLID FIELDS)
+   ========================================================================== */
+.form-control,
+.form-select {
+  background: #ffffff;
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  color: var(--zp-ink);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+.form-control:focus,
+.form-select:focus {
+  background: #ffffff;
+  border-color: var(--zp-border-solid);
+  color: var(--zp-ink);
+  box-shadow: 4px 4px 0px 0px #18181b;
+  outline: none;
+}
+.form-control::placeholder {
+  color: #a1a1aa;
+}
+.form-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--zp-ink);
+  margin-bottom: 6px;
+}
+
+/* Joki Form Box */
+.joki-form-box {
+  background: var(--zp-bg-white);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-lg);
+  border-radius: 14px;
+  padding: 32px;
+}
+
+.ketentuan-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ketentuan-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1.5px dashed #e4e4e7;
+  color: var(--zp-ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.ketentuan-list li:last-child {
+  border-bottom: none;
+}
+.ketentuan-list .k-ico {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-main);
+  border: 1.5px solid var(--zp-border-solid);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--zp-ink);
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 900;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   APP PREMIUM ORDER SLIP & SOSMED BOOST STYLING
+   ========================================================================== */
+.premium-product-card {
+  background: var(--zp-bg-white);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-md);
+  border-radius: 12px;
+  padding: 24px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.15s ease;
+}
+.premium-product-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.price-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1.5px dashed #e4e4e7;
+}
+.price-item-row:last-child {
+  border-bottom: none;
+}
+
+.badge-plat {
+  background: var(--accent-sosmed);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  color: var(--zp-ink);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 900;
+  border-radius: 6px;
+  padding: 6px 14px;
+  display: inline-block;
+}
+
+/* Sosmed Calculator */
+.calc-result {
+  background: var(--accent-sosmed-light);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-md);
+  border-radius: 12px;
+  padding: 24px;
+}
+.calc-price {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--zp-ink);
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   TESTIMONIALS & TELEGRAM BANNER
+   ========================================================================== */
+.telegram-banner {
+  background: #e0f2fe;
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-md);
+  border-radius: 12px;
+  padding: 24px 28px;
+}
+.telegram-banner .tg-ico {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: #38bdf8;
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+.testi-photo {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-sm);
+  background: var(--zp-bg-white);
+  aspect-ratio: 9/16;
+  transition: all 0.15s ease;
+}
+.testi-photo:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hover);
+}
+.testi-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.testi-photo .zoom-ico {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 24, 27, 0.4);
+  color: #fff;
+  font-size: 24px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.testi-photo:hover .zoom-ico {
+  opacity: 1;
+}
+
+.testi-notice {
+  background: #fefce8;
+  border: 2px solid var(--zp-border-solid);
+  border-left: 6px solid #eab308;
+  box-shadow: var(--shadow-md);
+  border-radius: 10px;
+  padding: 22px 26px;
+}
+.testi-notice h4 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--zp-ink);
+}
+.testi-notice p {
+  color: var(--zp-ink-2);
+  font-size: 13.5px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+@media (max-width: 1024px) {
+  .testi-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 640px) {
+  .testi-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}
+
+/* ==========================================================================
+   GALLERY (MASONRY)
+   ========================================================================== */
+.gallery-masonry {
+  column-count: 4;
+  column-gap: 16px;
+}
+.gallery-masonry .g-item {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-sm);
+  background: var(--zp-bg-white);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+.gallery-masonry .g-item:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hover);
+}
+.gallery-masonry .g-item img {
+  width: 100%;
+  display: block;
+}
+.gallery-masonry .g-cap {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #ffffff;
+  border-top: 2px solid var(--zp-border-solid);
+}
+.gallery-masonry .g-cap .g-nama {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--zp-ink);
+}
+.gallery-masonry .g-cap .g-kat {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--zp-ink);
+  background: var(--accent-main);
+  border: 1.5px solid var(--zp-border-solid);
+  padding: 2px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.gallery-masonry .g-item .zoom-ico {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 24, 27, 0.4);
+  color: #fff;
+  font-size: 24px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.gallery-masonry .g-item:hover .zoom-ico {
+  opacity: 1;
+}
+
+.filter-btn {
+  border-radius: 6px;
+  background: var(--zp-bg-white);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  color: var(--zp-ink);
+  font-size: 13.5px;
+  font-weight: 800;
+  padding: 6px 16px;
+  transition: all 0.15s ease;
+}
+.filter-btn:hover {
+  background: var(--zp-bg-subtle);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px 0px #18181b;
+}
+.filter-btn.active {
+  background: var(--accent-main);
+  box-shadow: 2px 2px 0px 0px #18181b;
+}
+
+@media (max-width: 1024px) { .gallery-masonry { column-count: 3; } }
+@media (max-width: 640px) { .gallery-masonry { column-count: 2; column-gap: 12px; } }
+@media (max-width: 400px) { .gallery-masonry { column-count: 1; } }
+
+/* ==========================================================================
+   TUTORIALS SECTION
+   ========================================================================== */
+.tut-card {
+  background: var(--zp-bg-white);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-md);
+  border-radius: 12px;
+  height: 100%;
+  transition: all 0.15s ease;
+}
+.tut-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hover);
+}
+.tut-hero-icon {
+  width: 110px;
+  height: 110px;
+  border-radius: 14px;
+  margin: 0 auto;
+  background: var(--accent-main);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+}
+.tut-section {
+  background: var(--zp-bg-white);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-md);
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+.tut-section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.tut-section-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  background: var(--accent-main);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--zp-ink);
+}
+.tut-section-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: var(--zp-ink);
+}
+.tut-section-sub {
+  font-size: 14px;
+  color: var(--zp-ink-2);
+  margin: 0;
+}
+.tut-steps {
+  display: flex;
+  flex-direction: column;
+  padding-left: 4px;
+}
+.tut-step {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 24px;
+  position: relative;
+}
+.tut-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 24px;
+  bottom: 0;
+  width: 2px;
+  background: var(--zp-border-solid);
+}
+.tut-step-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: var(--accent-main);
+  border: 2px solid var(--zp-border-solid);
+}
+.tut-step-content {
+  flex: 1;
+  min-width: 0;
+}
+.tut-step-content h4 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--zp-ink);
+}
+.tut-step-content p {
+  font-size: 14px;
+  color: var(--zp-ink-2);
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+.tut-step-content code {
+  background: #f4f4f5;
+  color: #18181b;
+  border: 1px solid #18181b;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.tut-link-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #eff6ff;
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 10px;
+  transition: all 0.15s ease;
+}
+.tut-link-box:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px 0px #18181b;
+}
+
+/* ==========================================================================
+   FOOTER (NEO-BRUTALIST LIGHT)
+   ========================================================================== */
+.footer {
+  background: #ffffff;
+  border-top: 2px solid var(--zp-border-solid);
+  color: var(--zp-ink);
+}
+.footer-brand .brand-text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--zp-ink);
+}
+.footer-heading {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--zp-ink);
+}
+.footer-links li {
+  margin-bottom: 8px;
+}
+.footer-links a {
+  color: var(--zp-ink-2);
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+.footer-links a:hover {
+  color: var(--zp-ink);
+  text-decoration: underline;
+}
+.social-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--zp-ink);
+  font-size: 13px;
+  font-weight: 800;
+  transition: all 0.15s ease;
+}
+.social-ico:hover {
+  background: var(--accent-main);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px 0px #18181b;
+}
+.social-ico:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 #18181b;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  border: 1px solid #18181b;
+  display: inline-block;
+}
+
+.footer-status-pill {
+  background: var(--zp-bg-subtle);
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: 2px 2px 0px 0px #18181b;
+  border-radius: 999px;
+  padding: 5px 14px;
+}
+
+/* Modal Solid */
+.modal-content {
+  background: #ffffff;
+  border: 2px solid var(--zp-border-solid);
+  box-shadow: var(--shadow-xl);
+  border-radius: 12px;
+}
+
+/* Reveal on Scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.reveal.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+  .section {
+    padding: 56px 0;
+  }
+  .hero {
+    padding-top: 110px;
+    padding-bottom: 50px;
+    text-align: center;
+  }
+  .trust-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+/* ==========================================================================
+   FLASH SALE JUMBOTRON / HERO BANNER (NEO-BRUTALIST CHUNKY POP)
+   ========================================================================== */
+.flash-sale-card {
+  background: #fef08a; /* Warm Amber Pop */
+  border: 2px solid var(--zp-border-solid);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 5px 5px 0px 0px #18181b;
+  position: relative;
+  overflow: hidden;
+}
+
+.flash-sale-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 160px;
+  height: 160px;
+  background-image: radial-gradient(#18181b 12%, transparent 12%);
+  background-size: 14px 14px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.fs-badge-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #ef4444;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 2px solid #18181b;
+  border-radius: 9999px;
+  box-shadow: 2px 2px 0px 0px #18181b;
+}
+
+.fs-badge-guarantee {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: #ffffff;
+  color: #18181b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 2px solid #18181b;
+  border-radius: 9999px;
+  box-shadow: 2px 2px 0px 0px #18181b;
+}
+
+.fs-timer-container {
+  background: #ffffff;
+  border: 2px solid #18181b;
+  border-radius: 10px;
+  padding: 6px 14px;
+  box-shadow: 3px 3px 0px 0px #18181b;
+}
+
+.fs-timer-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #18181b;
+  margin-right: 4px;
+}
+
+.fs-timer-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #18181b;
+  color: #fde047;
+  padding: 3px 8px;
+  border-radius: 6px;
+  min-width: 38px;
+}
+
+.fs-timer-num {
+  font-family: monospace;
+  font-weight: 900;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.fs-timer-unit {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+}
+
+.fs-timer-sep {
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: #18181b;
+}
+
+.fs-title {
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  font-weight: 900;
+  color: #18181b;
+  letter-spacing: -0.02em;
+}
+
+.fs-subtitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #3f3f46;
+  max-width: 650px;
+  line-height: 1.5;
+}
+
+.fs-meta-pill {
+  background: #ffffff;
+  border: 2px solid #18181b;
+  border-radius: 9999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 2px 2px 0px 0px #18181b;
+}
+
+.fs-dot-pulse {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.4);
+}
+
+/* Item Card inside Flash Sale */
+.fs-item-card {
+  background: #ffffff;
+  border: 2px solid #18181b;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 3px 3px 0px 0px #18181b;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fs-item-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px 0px #18181b;
+}
+
+.fs-item-cat {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #71717a;
+}
+
+.fs-item-badge {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1.5px solid #18181b;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.fs-item-name {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #18181b;
+  min-height: 2.6em;
+}
+
+.fs-price-strike {
+  font-size: 0.78rem;
+  color: #a1a1aa;
+  text-decoration: line-through;
+  font-weight: 600;
+}
+
+.fs-price-final {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 900;
+  color: #dc2626;
+}
+
+.fs-quota-wrap {
+  margin-top: 6px;
+}
+
+.fs-quota-text {
+  font-size: 0.72rem;
+  color: #52525b;
+}
+
+.fs-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #f4f4f5;
+  border: 1.5px solid #18181b;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.fs-progress-bar {
+  height: 100%;
+  background: #f59e0b;
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.fs-btn-claim {
+  background: #22c55e;
+  color: #ffffff !important;
+  border: 2px solid #18181b;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 8px 12px;
+  box-shadow: 2px 2px 0px 0px #18181b;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.fs-btn-claim:hover {
+  background: #16a34a;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px 0px #18181b;
+}
+
+.fs-btn-claim:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px 0px #18181b;
+}
+
+.fs-footer-note {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1.5px dashed #18181b;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.78rem;
+  color: #27272a;
+}
+
+.fs-link-all {
+  font-weight: 800;
+  font-size: 0.78rem;
+  color: #18181b;
+  text-decoration: underline;
+}
+
+.fs-link-all:hover {
+  color: #d97706;
+}
+

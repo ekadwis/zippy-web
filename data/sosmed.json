@@ -1,0 +1,174 @@
+{
+  "platforms": [
+    {
+      "id": 1,
+      "nama": "TikTok",
+      "slug": "tiktok",
+      "icon": "fab fa-tiktok",
+      "is_active": true,
+      "layanans": [
+        {
+          "id": 4,
+          "nama": "Views TikTok",
+          "slug": "views-tiktok",
+          "service_id": "1181",
+          "min_order": 1000,
+          "max_order": 1000000,
+          "is_active": true,
+          "pakets": [
+            { "jumlah": 1000, "harga": 2000 },
+            { "jumlah": 10000, "harga": 15000 },
+            { "jumlah": 100000, "harga": 110000 }
+          ]
+        },
+        {
+          "id": 5,
+          "nama": "Followers TikTok LQ (Low Quality)",
+          "slug": "followers-tiktok-lq",
+          "service_id": "3941",
+          "min_order": 100,
+          "max_order": 50000,
+          "is_active": true,
+          "pakets": [
+            { "jumlah": 100, "harga": 10000 },
+            { "jumlah": 500, "harga": 42000 },
+            { "jumlah": 1000, "harga": 70000 }
+          ]
+        },
+        {
+          "id": 6,
+          "nama": "Followers TikTok HQ (High Quality)",
+          "slug": "followers-tiktok-hq",
+          "service_id": "4736",
+          "min_order": 100,
+          "max_order": 50000,
+          "is_active": true,
+          "pakets": [
+            { "jumlah": 100, "harga": 20000 },
+            { "jumlah": 500, "harga": 70000 },
+            { "jumlah": 1000, "harga": 120000 }
+          ]
+        },
+        {
+          "id": 7,
+          "nama": "Likes TikTok",
+          "slug": "likes-tiktok",
+          "service_id": "4379",
+          "min_order": 100,
+          "max_order": 100000,
+          "is_active": true,
+          "pakets": [
+            { "jumlah": 100, "harga": 5000 },
+            { "jumlah": 500, "harga": 18000 },
+            { "jumlah": 1000, "harga": 30000 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "nama": "Instagram",
+      "slug": "instagram",
+      "icon": "fab fa-instagram",
+      "is_active": true,
+      "layanans": [
+        {
+          "id": 1,
+          "nama": "Followers Instagram",
+          "slug": "followers-instagram",
+          "service_id": "4320",
+          "min_order": 100,
+          "max_order": 50000,
+          "is_active": true,
+          "pakets": [
+            { "jumlah": 100, "harga": 10000 },
+            { "jumlah": 200, "harga": 18000 },
+            { "jumlah": 500, "harga": 40000 },
+            { "jumlah": 1000, "harga": 70000 }
+          ]
+        },
+        {
+          "id": 2,
+          "nama": "Likes Instagram",
+          "slug": "likes-instagram",
+          "service_id": "4524",
+          "min_order": 100,
+          "max_order": 100000,
+          "is_active": true,
+          "pakets": [
+            { "jumlah": 100, "harga": 5000 },
+            { "jumlah": 200, "harga": 8000 },
+            { "jumlah": 500, "harga": 15000 },
+            { "jumlah": 1000, "harga": 25000 }
+          ]
+        },
+        {
+          "id": 3,
+          "nama": "Views Instagram",
+          "slug": "views-instagram",
+          "service_id": "3989",
+          "min_order": 1000,
+          "max_order": 1000000,
+          "is_active": true,
+          "pakets": [
+            { "jumlah": 1000, "harga": 2000 },
+            { "jumlah": 10000, "harga": 15000 },
+            { "jumlah": 100000, "harga": 110000 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "nama": "YouTube",
+      "slug": "youtube",
+      "icon": "fab fa-youtube",
+      "is_active": true,
+      "layanans": [
+        {
+          "id": 8,
+          "nama": "Subscribers YouTube",
+          "slug": "subscribers-youtube",
+          "service_id": "4558",
+          "min_order": 50,
+          "max_order": 100000,
+          "is_active": true,
+          "pakets": [
+            { "jumlah": 50, "harga": 90000 },
+            { "jumlah": 100, "harga": 150000 },
+            { "jumlah": 500, "harga": 650000 },
+            { "jumlah": 1000, "harga": 1000000 }
+          ]
+        },
+        {
+          "id": 9,
+          "nama": "Likes YouTube",
+          "slug": "likes-youtube",
+          "service_id": "2539",
+          "min_order": 100,
+          "max_order": 100000,
+          "is_active": true,
+          "pakets": [
+            { "jumlah": 100, "harga": 8000 },
+            { "jumlah": 500, "harga": 35000 },
+            { "jumlah": 1000, "harga": 60000 }
+          ]
+        },
+        {
+          "id": 10,
+          "nama": "Views YouTube",
+          "slug": "views-youtube",
+          "service_id": "2330",
+          "min_order": 100,
+          "max_order": 1000000,
+          "is_active": true,
+          "pakets": [
+            { "jumlah": 100, "harga": 7500 },
+            { "jumlah": 500, "harga": 30000 },
+            { "jumlah": 1000, "harga": 55000 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "nama": "Contoh Surat Sehat",
+    "file": "https://i.postimg.cc/Z59DHtjx/image.png",
+    "kategori": "surat",
+    "link": "",
+    "deskripsi": "Sampel pembuatan dokumen & surat administrasi rapi.",
+    "is_active": true
+  }
+]

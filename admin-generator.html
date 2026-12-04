@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin JSON Generator — Zippy Store Static</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --border-solid: #18181b;
+      --bg-page: #f8fafc;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-page);
+      color: #18181b;
+    }
+    h1, h2, h3, h4, h5, h6, .brand-font {
+      font-family: 'Outfit', sans-serif;
+    }
+    .neo-card {
+      background: #fff;
+      border: 2px solid #18181b;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0px #18181b;
+    }
+    .neo-btn {
+      border: 2px solid #18181b;
+      border-radius: 10px;
+      font-weight: 700;
+      box-shadow: 2px 2px 0px #18181b;
+      transition: all 0.12s ease;
+    }
+    .neo-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px #18181b;
+    }
+    .nav-pills .nav-link {
+      color: #18181b;
+      font-weight: 600;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      text-align: left;
+    }
+    .nav-pills .nav-link:hover {
+      background: #f1f5f9;
+    }
+    .nav-pills .nav-link.active {
+      background: #fef08a;
+      color: #18181b;
+      border-color: #18181b;
+      box-shadow: 2px 2px 0px #18181b;
+    }
+    .sub-item-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .json-preview {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      max-height: 260px;
+      overflow: auto;
+      padding: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="bg-white border-bottom border-2 border-dark py-3 sticky-top">
+    <div class="container-fluid px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <span class="fs-4 fw-bold brand-font">🛠️ Zippy Store <span class="badge bg-warning text-dark border border-dark ms-1">JSON Generator</span></span>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-sm btn-info neo-btn" id="btnDownloadDefaultJs" title="Update file js/default-data.js untuk cadangan offline">
+          📦 Download default-data.js
+        </button>
+        <a href="index.html" target="_blank" class="btn btn-sm btn-light neo-btn">
+          🏠 Lihat Website
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container-fluid px-4 py-4">
+    <div class="alert alert-warning border-2 border-dark rounded-3 small mb-4">
+      <strong>💡 Cara Pakai Sangat Mudah:</strong>
+      Pilih menu di sebelah kiri &rarr; Ubah harga / tambah produk lewat form &rarr; Klik <strong>"💾 Download File JSON"</strong> lalu timpa file di folder <code>data/</code> (atau klik <strong>"📋 Copy JSON"</strong> untuk paste langsung saat edit file di web GitHub!). Jika sering tes klik 2x offline (<code>file://</code>), unduh juga <code>default-data.js</code> dan taruh di folder <code>js/</code>.
+    </div>
+
+    <div class="row g-4">
+      <!-- SIDEBAR MENU -->
+      <div class="col-12 col-lg-3 col-xl-2">
+        <div class="neo-card p-3 sticky-lg-top" style="top:86px">
+          <div class="small text-muted fw-bold text-uppercase mb-2 px-2">Modul Data</div>
+          <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist">
+            <button class="nav-link active" data-tab="flashSale" type="button">⚡ Promo / Flash Sale</button>
+            <button class="nav-link" data-tab="premium" type="button">🎬 Aplikasi Premium</button>
+            <button class="nav-link" data-tab="sosmed" type="button">🚀 Sosmed Growth</button>
+            <button class="nav-link" data-tab="otp" type="button">📱 Nomor OTP</button>
+            <button class="nav-link" data-tab="galeri" type="button">🖼️ Galeri &amp; Link Web</button>
+            <button class="nav-link" data-tab="statistik" type="button">📊 Statistik Angka</button>
+            <button class="nav-link" data-tab="pengaturan" type="button">⚙️ Pengaturan Toko</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDITOR AREA -->
+      <div class="col-12 col-lg-9 col-xl-10">
+        <div class="neo-card p-4">
+          <!-- Action Toolbar -->
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 border-bottom">
+            <div>
+              <h4 class="mb-0 fw-bold" id="editorTitle">⚡ Promo / Flash Sale</h4>
+              <small class="text-muted">Target file: <code id="targetFileName" class="fw-bold text-primary">data/flash-sale.json</code></small>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <label class="btn btn-sm btn-outline-secondary neo-btn mb-0" style="cursor:pointer">
+                📂 Import JSON <input type="file" id="importJsonInput" accept=".json" class="d-none">
+              </label>
+              <button type="button" class="btn btn-sm btn-dark text-white neo-btn" id="btnCopyJson">
+                📋 Copy JSON
+              </button>
+              <button type="button" class="btn btn-sm btn-success text-white neo-btn" id="btnDownloadJson">
+                💾 Download File JSON
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Form Mount -->
+          <div id="editorFormMount"></div>
+
+          <!-- Raw JSON Output Preview -->
+          <div class="mt-4 pt-3 border-top">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small fw-bold text-muted">Preview Isi File JSON (Otomatis Ter-update):</span>
+              <span class="badge bg-success" id="copyToast" style="display:none">Berhasil disalin ke Clipboard! ✓</span>
+            </div>
+            <pre class="json-preview mb-0" id="jsonPreviewBox"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/default-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      const { escHtml, loadData } = window.ZippyApp;
+      const loaded = await loadData(['pengaturan', 'flashSale', 'statistik', 'sosmed', 'premium', 'otp', 'galeri']);
+
+      const state = {
+        pengaturan: JSON.parse(JSON.stringify(loaded.pengaturan || {})),
+        flashSale: JSON.parse(JSON.stringify(loaded.flashSale || { is_active: true, items: [] })),
+        statistik: JSON.parse(JSON.stringify(loaded.statistik || [])),
+        sosmed: JSON.parse(JSON.stringify(loaded.sosmed || { platforms: [] })),
+        premium: JSON.parse(JSON.stringify(loaded.premium || [])),
+        otp: JSON.parse(JSON.stringify(loaded.otp || [])),
+        galeri: JSON.parse(JSON.stringify(loaded.galeri || []))
+      };
+
+      const TAB_META = {
+        flashSale: { title: '⚡ Promo / Flash Sale', file: 'flash-sale.json' },
+        premium: { title: '🎬 Aplikasi Premium', file: 'premium.json' },
+        sosmed: { title: '🚀 Sosmed Growth (Platform, Layanan & Paket)', file: 'sosmed.json' },
+        otp: { title: '📱 Nomor OTP', file: 'otp.json' },
+        galeri: { title: '🖼️ Galeri Portofolio & Link Demo Web', file: 'galeri.json' },
+        statistik: { title: '📊 Statistik Angka', file: 'statistik.json' },
+        pengaturan: { title: '⚙️ Pengaturan Toko & Kontak', file: 'pengaturan.json' }
+      };
+
+      let activeTab = 'flashSale';
+      const mount = document.getElementById('editorFormMount');
+      const previewBox = document.getElementById('jsonPreviewBox');
+
+      function updateJsonPreview() {
+        previewBox.textContent = JSON.stringify(state[activeTab], null, 2);
+      }
+
+      function downloadText(filename, text, mime) {
+        const blob = new Blob([text], { type: mime || 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      // ================= RENDERERS PER TAB =================
+
+      function renderFlashSale() {
+        const fs = state.flashSale;
+        if (!Array.isArray(fs.items)) fs.items = [];
+        const dtVal = fs.end_time ? fs.end_time.replace(' ', 'T').slice(0, 16) : '';
+
+        mount.innerHTML = `
+          <div class="row g-3 mb-4">
+            <div class="col-12">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="fs_active" ${fs.is_active ? 'checked' : ''}>
+                <label class="form-check-label fw-bold" for="fs_active">Tampilkan Banner Promo / Flash Sale di Beranda</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Judul Utama Promo</label>
+              <input type="text" class="form-control" id="fs_judul" value="${escHtml(fs.judul || '')}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Teks Stiker Badge Atas</label>
+              <input type="text" class="form-control" id="fs_badge" value="${escHtml(fs.badge_text || '')}">
+            </div>
+            <div class="col-md-8">
+              <label class="form-label small fw-bold">Subjudul Deskripsi</label>
+              <input type="text" class="form-control" id="fs_subjudul" value="${escHtml(fs.subjudul || '')}">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Waktu Berakhir Countdown</label>
+              <input type="datetime-local" class="form-control" id="fs_endtime" value="${escHtml(dtVal)}">
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-bold mb-0">Daftar Produk Promo (${fs.items.length} Item)</h6>
+            <button type="button" class="btn btn-sm btn-primary neo-btn" id="btnAddFsItem">+ Tambah Item Promo</button>
+          </div>
+
+          <div class="d-flex flex-column gap-3">
+            ${fs.items.map((it, idx) => `
+              <div class="sub-item-box">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <strong class="small">Item Promo #${idx + 1}</strong>
+                  <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 btnDelFsItem" data-idx="${idx}">Hapus</button>
+                </div>
+                <div class="row g-2">
+                  <div class="col-md-4">
+                    <label class="form-label small mb-1">Nama Produk Promo</label>
+                    <input type="text" class="form-control form-control-sm fs-inp" data-idx="${idx}" data-field="name" value="${escHtml(it.name || '')}">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small mb-1">Kategori</label>
+                    <input type="text" class="form-control form-control-sm fs-inp" data-idx="${idx}" data-field="category" value="${escHtml(it.category || 'Akun Premium')}">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small mb-1">Label Badge</label>
+                    <input type="text" class="form-control form-control-sm fs-inp" data-idx="${idx}" data-field="badge" value="${escHtml(it.badge || '')}">
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label class="form-label small mb-1">Harga Coret (Rp)</label>
+                    <input type="number" class="form-control form-control-sm fs-num" data-idx="${idx}" data-field="original_price" value="${it.original_price || 0}">
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label class="form-label small mb-1">Harga Promo (Rp)</label>
+                    <input type="number" class="form-control form-control-sm fs-num" data-idx="${idx}" data-field="discount_price" value="${it.discount_price || 0}">
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label class="form-label small mb-1">Total Stok/Kuota</label>
+                    <input type="number" class="form-control form-control-sm fs-num" data-idx="${idx}" data-field="total_quota" value="${it.total_quota || 10}">
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label class="form-label small mb-1">Sudah Terjual</label>
+                    <input type="number" class="form-control form-control-sm fs-num" data-idx="${idx}" data-field="sold_quota" value="${it.sold_quota || 0}">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small mb-1">Teks Pesan WhatsApp Otomatis</label>
+                    <input type="text" class="form-control form-control-sm fs-inp" data-idx="${idx}" data-field="whatsapp_text" value="${escHtml(it.whatsapp_text || '')}">
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        document.getElementById('fs_active').addEventListener('change', (e) => { fs.is_active = e.target.checked; updateJsonPreview(); });
+        document.getElementById('fs_judul').addEventListener('input', (e) => { fs.judul = e.target.value; updateJsonPreview(); });
+        document.getElementById('fs_badge').addEventListener('input', (e) => { fs.badge_text = e.target.value; updateJsonPreview(); });
+        document.getElementById('fs_subjudul').addEventListener('input', (e) => { fs.subjudul = e.target.value; updateJsonPreview(); });
+        document.getElementById('fs_endtime').addEventListener('input', (e) => {
+          fs.end_time = e.target.value ? e.target.value.replace('T', ' ') + ':00' : '';
+          updateJsonPreview();
+        });
+
+        mount.querySelectorAll('.fs-inp').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            fs.items[inp.dataset.idx][inp.dataset.field] = inp.value;
+            updateJsonPreview();
+          });
+        });
+        mount.querySelectorAll('.fs-num').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            fs.items[inp.dataset.idx][inp.dataset.field] = parseInt(inp.value, 10) || 0;
+            updateJsonPreview();
+          });
+        });
+        mount.querySelectorAll('.btnDelFsItem').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            fs.items.splice(parseInt(btn.dataset.idx, 10), 1);
+            renderCurrentTab();
+          });
+        });
+        document.getElementById('btnAddFsItem').addEventListener('click', () => {
+          fs.items.push({
+            id: Date.now(),
+            name: 'Produk Promo Baru',
+            category: 'Akun Premium',
+            badge: '🔥 Promo',
+            original_price: 25000,
+            discount_price: 10000,
+            total_quota: 20,
+            sold_quota: 5,
+            whatsapp_text: 'Halo Zippy Store, saya mau klaim Produk Promo Baru!'
+          });
+          renderCurrentTab();
+        });
+      }
+
+      function renderPremium() {
+        const list = state.premium;
+        mount.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="small text-muted">Kelola daftar aplikasi premium dan variasi durasi harganya.</span>
+            <button type="button" class="btn btn-sm btn-primary neo-btn" id="btnAddPrem">+ Tambah Produk Premium</button>
+          </div>
+          <div class="d-flex flex-column gap-3">
+            ${list.map((p, pIdx) => `
+              <div class="sub-item-box">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="fs-5">${escHtml(p.icon || '🎬')}</span>
+                    <strong>${escHtml(p.nama || 'Produk')}</strong>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="form-check form-switch mb-0">
+                      <input class="form-check-input prem-active" type="checkbox" data-pidx="${pIdx}" ${p.is_active !== false ? 'checked' : ''}>
+                      <label class="form-check-label small">Aktif</label>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 btnDelPrem" data-pidx="${pIdx}">Hapus Produk</button>
+                  </div>
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-3 col-md-2">
+                    <label class="form-label small mb-1">Icon Emoji</label>
+                    <input type="text" class="form-control form-control-sm prem-inp" data-pidx="${pIdx}" data-field="icon" value="${escHtml(p.icon || '')}">
+                  </div>
+                  <div class="col-9 col-md-4">
+                    <label class="form-label small mb-1">Nama Produk</label>
+                    <input type="text" class="form-control form-control-sm prem-inp" data-pidx="${pIdx}" data-field="nama" value="${escHtml(p.nama || '')}">
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label small mb-1">Deskripsi Singkat</label>
+                    <input type="text" class="form-control form-control-sm prem-inp" data-pidx="${pIdx}" data-field="deskripsi" value="${escHtml(p.deskripsi || '')}">
+                  </div>
+                </div>
+
+                <div class="bg-white p-2 rounded border">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-bold">Pilihan Durasi &amp; Harga:</span>
+                    <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 btnAddDurasi" data-pidx="${pIdx}">+ Tambah Durasi</button>
+                  </div>
+                  ${(p.durasi || []).map((d, dIdx) => `
+                    <div class="row g-2 align-items-center mb-2">
+                      <div class="col-6 col-md-6">
+                        <input type="text" class="form-control form-control-sm dur-inp" placeholder="Label durasi" data-pidx="${pIdx}" data-didx="${dIdx}" data-field="label" value="${escHtml(d.label || '')}">
+                      </div>
+                      <div class="col-4 col-md-4">
+                        <div class="input-group input-group-sm">
+                          <span class="input-group-text">Rp</span>
+                          <input type="number" class="form-control dur-num" data-pidx="${pIdx}" data-didx="${dIdx}" data-field="harga" value="${d.harga || 0}">
+                        </div>
+                      </div>
+                      <div class="col-2 col-md-2 text-end">
+                        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 btnDelDurasi" data-pidx="${pIdx}" data-didx="${dIdx}">✕</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        mount.querySelectorAll('.prem-inp').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            list[inp.dataset.pidx][inp.dataset.field] = inp.value;
+            updateJsonPreview();
+          });
+        });
+        mount.querySelectorAll('.prem-active').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            list[chk.dataset.pidx].is_active = chk.checked;
+            updateJsonPreview();
+          });
+        });
+        mount.querySelectorAll('.dur-inp').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            list[inp.dataset.pidx].durasi[inp.dataset.didx][inp.dataset.field] = inp.value;
+            updateJsonPreview();
+          });
+        });
+        mount.querySelectorAll('.dur-num').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            list[inp.dataset.pidx].durasi[inp.dataset.didx][inp.dataset.field] = parseInt(inp.value, 10) || 0;
+            updateJsonPreview();
+          });
+        });
+        mount.querySelectorAll('.btnAddDurasi').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = list[btn.dataset.pidx];
+            if (!Array.isArray(p.durasi)) p.durasi = [];
+            p.durasi.push({ label: '1 Bulan', durasi_hari: 30, harga: 15000 });
+            renderCurrentTab();
+          });
+        });
+        mount.querySelectorAll('.btnDelDurasi').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            list[btn.dataset.pidx].durasi.splice(parseInt(btn.dataset.didx, 10), 1);
+            renderCurrentTab();
+          });
+        });
+        mount.querySelectorAll('.btnDelPrem').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (confirm('Hapus produk ini?')) {
+              list.splice(parseInt(btn.dataset.pidx, 10), 1);
+              renderCurrentTab();
+            }
+          });
+        });
+        document.getElementById('btnAddPrem').addEventListener('click', () => {
+          list.unshift({
+            id: Date.now(),
+            nama: 'Aplikasi Baru',
+            slug: 'aplikasi-baru',
+            icon: '✨',
+            deskripsi: 'Deskripsi singkat aplikasi premium',
+            is_active: true,
+            durasi: [{ label: '1 Bulan (Garansi 25-30 Hari)', durasi_hari: 30, harga: 20000 }]
+          });
+          renderCurrentTab();
+        });
+      }
+
+      function renderSosmed() {
+        const platforms = state.sosmed.platforms || [];
+        mount.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="small text-muted">Kelola Platform, Layanan SMM, dan Paket Harga Tier.</span>
+            <button type="button" class="btn btn-sm btn-primary neo-btn" id="btnAddPlat">+ Tambah Platform</button>
+          </div>
+          <div class="d-flex flex-column gap-4">
+            ${platforms.map((plat, pIdx) => `
+              <div class="sub-item-box border-dark">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-dark">PLATFORM</span>
+                    <input type="text" class="form-control form-control-sm fw-bold plat-inp" style="width:180px" data-pidx="${pIdx}" data-field="nama" value="${escHtml(plat.nama || '')}">
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 btnAddLay" data-pidx="${pIdx}">+ Tambah Layanan ${escHtml(plat.nama)}</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 btnDelPlat" data-pidx="${pIdx}">Hapus Platform</button>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-column gap-3">
+                  ${(plat.layanans || []).map((lay, lIdx) => `
+                    <div class="bg-white p-3 rounded border">
+                      <div class="d-flex justify-content-between align-items-center mb-2">
+                        <strong class="small text-primary">${escHtml(lay.nama || 'Layanan')}</strong>
+                        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 btnDelLay" data-pidx="${pIdx}" data-lidx="${lIdx}">Hapus Layanan</button>
+                      </div>
+                      <div class="row g-2 mb-2">
+                        <div class="col-md-5">
+                          <label class="form-label small mb-0">Nama Layanan</label>
+                          <input type="text" class="form-control form-control-sm lay-inp" data-pidx="${pIdx}" data-lidx="${lIdx}" data-field="nama" value="${escHtml(lay.nama || '')}">
+                        </div>
+                        <div class="col-4 col-md-2">
+                          <label class="form-label small mb-0">Service ID</label>
+                          <input type="text" class="form-control form-control-sm lay-inp" data-pidx="${pIdx}" data-lidx="${lIdx}" data-field="service_id" value="${escHtml(lay.service_id || '')}">
+                        </div>
+                        <div class="col-4 col-md-2">
+                          <label class="form-label small mb-0">Min Order</label>
+                          <input type="number" class="form-control form-control-sm lay-num" data-pidx="${pIdx}" data-lidx="${lIdx}" data-field="min_order" value="${lay.min_order || 100}">
+                        </div>
+                        <div class="col-4 col-md-3">
+                          <label class="form-label small mb-0">Max Order</label>
+                          <input type="number" class="form-control form-control-sm lay-num" data-pidx="${pIdx}" data-lidx="${lIdx}" data-field="max_order" value="${lay.max_order || 50000}">
+                        </div>
+                      </div>
+
+                      <div class="mt-2 pt-2 border-top">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                          <span class="small fw-semibold text-muted">Paket Tier Harga (Jumlah &rarr; Harga Rp):</span>
+                          <button type="button" class="btn btn-sm btn-outline-success py-0 px-2 btnAddPkt" data-pidx="${pIdx}" data-lidx="${lIdx}">+ Tier Paket</button>
+                        </div>
+                        ${(lay.pakets || []).map((pk, kIdx) => `
+                          <div class="row g-2 align-items-center mb-1">
+                            <div class="col-5">
+                              <div class="input-group input-group-sm">
+                                <span class="input-group-text">Qty</span>
+                                <input type="number" class="form-control pkt-num" data-pidx="${pIdx}" data-lidx="${lIdx}" data-kidx="${kIdx}" data-field="jumlah" value="${pk.jumlah || 0}">
+                              </div>
+                            </div>
+                            <div class="col-5">
+                              <div class="input-group input-group-sm">
+                                <span class="input-group-text">Rp</span>
+                                <input type="number" class="form-control pkt-num" data-pidx="${pIdx}" data-lidx="${lIdx}" data-kidx="${kIdx}" data-field="harga" value="${pk.harga || 0}">
+                              </div>
+                            </div>
+                            <div class="col-2 text-end">
+                              <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 btnDelPkt" data-pidx="${pIdx}" data-lidx="${lIdx}" data-kidx="${kIdx}">✕</button>
+                            </div>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        mount.querySelectorAll('.plat-inp').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            const p = platforms[inp.dataset.pidx];
+            p[inp.dataset.field] = inp.value;
+            p.slug = inp.value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            updateJsonPreview();
+          });
+        });
+        mount.querySelectorAll('.lay-inp').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            platforms[inp.dataset.pidx].layanans[inp.dataset.lidx][inp.dataset.field] = inp.value;
+            updateJsonPreview();
+          });
+        });
+        mount.querySelectorAll('.lay-num').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            platforms[inp.dataset.pidx].layanans[inp.dataset.lidx][inp.dataset.field] = parseInt(inp.value, 10) || 0;
+            updateJsonPreview();
+          });
+        });
+        mount.querySelectorAll('.pkt-num').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            platforms[inp.dataset.pidx].layanans[inp.dataset.lidx].pakets[inp.dataset.kidx][inp.dataset.field] = parseInt(inp.value, 10) || 0;
+            updateJsonPreview();
+          });
+        });
+        mount.querySelectorAll('.btnAddPkt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            platforms[btn.dataset.pidx].layanans[btn.dataset.lidx].pakets.push({ jumlah: 1000, harga: 25000 });
+            renderCurrentTab();
+          });
+        });
+        mount.querySelectorAll('.btnDelPkt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            platforms[btn.dataset.pidx].layanans[btn.dataset.lidx].pakets.splice(parseInt(btn.dataset.kidx, 10), 1);
+            renderCurrentTab();
+          });
+        });
+        mount.querySelectorAll('.btnAddLay').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            platforms[btn.dataset.pidx].layanans.push({
+              id: Date.now(),
+              nama: 'Layanan Baru',
+              slug: 'layanan-baru',
+              service_id: '',
+              min_order: 100,
+              max_order: 50000,
+              is_active: true,
+              pakets: [{ jumlah: 100, harga: 10000 }]
+            });
+            renderCurrentTab();
+          });
+        });
+        mount.querySelectorAll('.btnDelLay').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (confirm('Hapus layanan ini?')) {
+              platforms[btn.dataset.pidx].layanans.splice(parseInt(btn.dataset.lidx, 10), 1);
+              renderCurrentTab();
+            }
+          });
+        });
+        mount.querySelectorAll('.btnDelPlat').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (confirm('Hapus seluruh platform ini beserta layanannya?')) {
+              platforms.splice(parseInt(btn.dataset.pidx, 10), 1);
+              renderCurrentTab();
+            }
+          });
+        });
+        document.getElementById('btnAddPlat').addEventListener('click', () => {
+          platforms.push({
+            id: Date.now(),
+            nama: 'Platform Baru',
+            slug: 'platform-baru',
+            icon: 'fas fa-globe',
+            is_active: true,
+            layanans: []
+          });
+          renderCurrentTab();
+        });
+      }
+
+      function renderOtp() {
+        const list = state.otp;
+        mount.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="small text-muted">Kelola daftar harga sewa Nomor OTP.</span>
+            <button type="button" class="btn btn-sm btn-primary neo-btn" id="btnAddOtp">+ Tambah Layanan OTP</button>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            ${list.map((it, idx) => `
+              <div class="sub-item-box py-2">
+                <div class="row g-2 align-items-center">
+                  <div class="col-3 col-md-2">
+                    <input type="text" class="form-control form-control-sm otp-inp" placeholder="Emoji" data-idx="${idx}" data-field="icon" value="${escHtml(it.icon || '📱')}">
+                  </div>
+                  <div class="col-9 col-md-5">
+                    <input type="text" class="form-control form-control-sm otp-inp" placeholder="Nama Aplikasi" data-idx="${idx}" data-field="nama" value="${escHtml(it.nama || '')}">
+                  </div>
+                  <div class="col-8 col-md-3">
+                    <div class="input-group input-group-sm">
+                      <span class="input-group-text">Rp</span>
+                      <input type="number" class="form-control otp-num" data-idx="${idx}" data-field="harga" value="${it.harga || 0}">
+                    </div>
+                  </div>
+                  <div class="col-4 col-md-2 text-end">
+                    <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 btnDelOtp" data-idx="${idx}">Hapus</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        mount.querySelectorAll('.otp-inp').forEach((inp) => {
+          inp.addEventListener('input', () => { list[inp.dataset.idx][inp.dataset.field] = inp.value; updateJsonPreview(); });
+        });
+        mount.querySelectorAll('.otp-num').forEach((inp) => {
+          inp.addEventListener('input', () => { list[inp.dataset.idx][inp.dataset.field] = parseInt(inp.value, 10) || 0; updateJsonPreview(); });
+        });
+        mount.querySelectorAll('.btnDelOtp').forEach((btn) => {
+          btn.addEventListener('click', () => { list.splice(parseInt(btn.dataset.idx, 10), 1); renderCurrentTab(); });
+        });
+        document.getElementById('btnAddOtp').addEventListener('click', () => {
+          list.push({ id: Date.now(), nama: 'Aplikasi Baru', harga: 10000, icon: '📱', is_active: true });
+          renderCurrentTab();
+        });
+      }
+
+      function renderGaleri() {
+        const list = state.galeri;
+        mount.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="small text-muted">Taruh foto di folder <code>img/</code> (misal <code>img/web1.png</code>) atau gunakan link gambar online (Postimg/Imgur). Isi <strong>Link Demo Web</strong> jika berupa contoh website!</span>
+            <button type="button" class="btn btn-sm btn-primary neo-btn" id="btnAddGal">+ Tambah Galeri</button>
+          </div>
+          <div class="d-flex flex-column gap-3">
+            ${list.map((g, idx) => `
+              <div class="sub-item-box">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <strong class="small">Portofolio #${idx + 1}</strong>
+                  <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 btnDelGal" data-idx="${idx}">Hapus</button>
+                </div>
+                <div class="row g-2">
+                  <div class="col-md-5">
+                    <label class="form-label small mb-1">Judul / Nama Pekerjaan</label>
+                    <input type="text" class="form-control form-control-sm gal-inp" data-idx="${idx}" data-field="nama" value="${escHtml(g.nama || '')}">
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label small mb-1">Kategori</label>
+                    <select class="form-select form-select-sm gal-inp" data-idx="${idx}" data-field="kategori">
+                      <option value="tugas" ${g.kategori === 'tugas' ? 'selected' : ''}>Tugas &amp; Web</option>
+                      <option value="surat" ${g.kategori === 'surat' ? 'selected' : ''}>Surat</option>
+                      <option value="premium" ${g.kategori === 'premium' ? 'selected' : ''}>Premium</option>
+                      <option value="sosmed" ${g.kategori === 'sosmed' ? 'selected' : ''}>Sosmed</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small mb-1">Link Demo Website (Opsional)</label>
+                    <input type="text" class="form-control form-control-sm gal-inp" placeholder="https://contohweb.com" data-idx="${idx}" data-field="link" value="${escHtml(g.link || '')}">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small mb-1">URL Gambar / Path File (misal: img/foto.png)</label>
+                    <input type="text" class="form-control form-control-sm gal-inp" data-idx="${idx}" data-field="file" value="${escHtml(g.file || '')}">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small mb-1">Deskripsi Singkat</label>
+                    <input type="text" class="form-control form-control-sm gal-inp" data-idx="${idx}" data-field="deskripsi" value="${escHtml(g.deskripsi || '')}">
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        mount.querySelectorAll('.gal-inp').forEach((inp) => {
+          inp.addEventListener('input', () => { list[inp.dataset.idx][inp.dataset.field] = inp.value; updateJsonPreview(); });
+          inp.addEventListener('change', () => { list[inp.dataset.idx][inp.dataset.field] = inp.value; updateJsonPreview(); });
+        });
+        mount.querySelectorAll('.btnDelGal').forEach((btn) => {
+          btn.addEventListener('click', () => { list.splice(parseInt(btn.dataset.idx, 10), 1); renderCurrentTab(); });
+        });
+        document.getElementById('btnAddGal').addEventListener('click', () => {
+          list.unshift({
+            id: Date.now(),
+            nama: 'Proyek Website Baru',
+            file: 'https://i.postimg.cc/Z59DHtjx/image.png',
+            kategori: 'tugas',
+            link: 'https://example.com',
+            deskripsi: 'Pembuatan website responsif.',
+            is_active: true
+          });
+          renderCurrentTab();
+        });
+      }
+
+      function renderStatistik() {
+        const list = state.statistik;
+        mount.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="small text-muted">Angka pencapaian bisnis yang tampil di Beranda &amp; Cara Pesan.</span>
+            <button type="button" class="btn btn-sm btn-primary neo-btn" id="btnAddStat">+ Tambah Statistik</button>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            ${list.map((s, idx) => `
+              <div class="sub-item-box py-2">
+                <div class="row g-2 align-items-center">
+                  <div class="col-3 col-md-2">
+                    <input type="text" class="form-control form-control-sm stat-inp" placeholder="Icon" data-idx="${idx}" data-field="icon" value="${escHtml(s.icon || '📦')}">
+                  </div>
+                  <div class="col-9 col-md-4">
+                    <input type="text" class="form-control form-control-sm stat-inp" placeholder="Angka (misal 5.000+)" data-idx="${idx}" data-field="angka" value="${escHtml(s.angka || '')}">
+                  </div>
+                  <div class="col-9 col-md-4">
+                    <input type="text" class="form-control form-control-sm stat-inp" placeholder="Label" data-idx="${idx}" data-field="label" value="${escHtml(s.label || '')}">
+                  </div>
+                  <div class="col-3 col-md-2 text-end">
+                    <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 btnDelStat" data-idx="${idx}">Hapus</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        mount.querySelectorAll('.stat-inp').forEach((inp) => {
+          inp.addEventListener('input', () => { list[inp.dataset.idx][inp.dataset.field] = inp.value; updateJsonPreview(); });
+        });
+        mount.querySelectorAll('.btnDelStat').forEach((btn) => {
+          btn.addEventListener('click', () => { list.splice(parseInt(btn.dataset.idx, 10), 1); renderCurrentTab(); });
+        });
+        document.getElementById('btnAddStat').addEventListener('click', () => {
+          list.push({ id: Date.now(), icon: '⭐', angka: '100%', label: 'Amanah', is_active: true });
+          renderCurrentTab();
+        });
+      }
+
+      function renderPengaturan() {
+        const s = state.pengaturan;
+        mount.innerHTML = `
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Nama Toko</label>
+              <input type="text" class="form-control set-inp" data-field="nama_toko" value="${escHtml(s.nama_toko || '')}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Email Resmi</label>
+              <input type="email" class="form-control set-inp" data-field="email" value="${escHtml(s.email || '')}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Nomor WhatsApp (Awali 62, Tanpa + / Spasi)</label>
+              <input type="text" class="form-control set-inp" data-field="no_wa" value="${escHtml(s.no_wa || '')}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Tampilan Nomor WA di Halaman Tentang Kami</label>
+              <input type="text" class="form-control set-inp" data-field="no_wa_tampil" value="${escHtml(s.no_wa_tampil || '')}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Link Channel Testimoni Telegram</label>
+              <input type="text" class="form-control set-inp" data-field="testi_tele_link" value="${escHtml(s.testi_tele_link || '')}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Link Kontak Telegram Utama</label>
+              <input type="text" class="form-control set-inp" data-field="tele_link" value="${escHtml(s.tele_link || '')}">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Link Instagram</label>
+              <input type="text" class="form-control set-inp" data-field="ig_link" value="${escHtml(s.ig_link || '')}">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Link Twitter / X</label>
+              <input type="text" class="form-control set-inp" data-field="twitter_link" value="${escHtml(s.twitter_link || '')}">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Nama Tim Canva PRO EDU</label>
+              <input type="text" class="form-control set-inp" data-field="canva_team_name" value="${escHtml(s.canva_team_name || 'AEZ Team')}">
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Deskripsi SEO Toko</label>
+              <textarea class="form-control set-inp" rows="2" data-field="deskripsi">${escHtml(s.deskripsi || '')}</textarea>
+            </div>
+          </div>
+        `;
+
+        mount.querySelectorAll('.set-inp').forEach((inp) => {
+          inp.addEventListener('input', () => { s[inp.dataset.field] = inp.value; updateJsonPreview(); });
+        });
+      }
+
+      function renderCurrentTab() {
+        const meta = TAB_META[activeTab];
+        document.getElementById('editorTitle').textContent = meta.title;
+        document.getElementById('targetFileName').textContent = 'data/' + meta.file;
+
+        if (activeTab === 'flashSale') renderFlashSale();
+        else if (activeTab === 'premium') renderPremium();
+        else if (activeTab === 'sosmed') renderSosmed();
+        else if (activeTab === 'otp') renderOtp();
+        else if (activeTab === 'galeri') renderGaleri();
+        else if (activeTab === 'statistik') renderStatistik();
+        else if (activeTab === 'pengaturan') renderPengaturan();
+
+        updateJsonPreview();
+      }
+
+      // Tab Switching
+      document.querySelectorAll('#v-pills-tab .nav-link').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#v-pills-tab .nav-link').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeTab = btn.dataset.tab;
+          renderCurrentTab();
+        });
+      });
+
+      // Download JSON
+      document.getElementById('btnDownloadJson').addEventListener('click', () => {
+        const meta = TAB_META[activeTab];
+        downloadText(meta.file, JSON.stringify(state[activeTab], null, 2) + '\n', 'application/json;charset=utf-8');
+      });
+
+      // Copy JSON
+      document.getElementById('btnCopyJson').addEventListener('click', () => {
+        navigator.clipboard.writeText(JSON.stringify(state[activeTab], null, 2)).then(() => {
+          const toast = document.getElementById('copyToast');
+          toast.style.display = 'inline-block';
+          setTimeout(() => { toast.style.display = 'none'; }, 2200);
+        });
+      });
+
+      // Download default-data.js bundle
+      document.getElementById('btnDownloadDefaultJs').addEventListener('click', () => {
+        const jsContent =
+          '// Fallback data otomatis (digunakan jika dibuka langsung via file:// lokal tanpa web server)\n' +
+          'window.ZIPPY_DEFAULT_DATA = ' + JSON.stringify(state, null, 2) + ';\n';
+        downloadText('default-data.js', jsContent, 'application/javascript;charset=utf-8');
+      });
+
+      // Import JSON
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            state[activeTab] = parsed;
+            renderCurrentTab();
+            alert('File JSON berhasil di-import ke tab ini!');
+          } catch (err) {
+            alert('Format file JSON tidak valid: ' + err.message);
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      renderCurrentTab();
+    })();
+  </script>
+</body>
+</html>
