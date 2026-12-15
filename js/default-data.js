@@ -15,21 +15,21 @@ window.ZIPPY_DEFAULT_DATA = {
     },
     "flashSale": {
         "is_active": true,
-        "judul": "🇮🇩 PROMO SPESIAL HARI PAHLAWAN (NOVEMBER 2026)",
-        "subjudul": "Klaim slot harga spesial Hari Pahlawan untuk Netflix 1P1U, Canva PRO EDU, dan Gemini PRO sebelum batas promo berakhir!",
-        "badge_text": "🔥 SPESIAL HARI PAHLAWAN • S/D 15 NOV 2026",
-        "end_time": "2026-11-15 23:59:00",
+        "judul": "🎄 PROMO SPESIAL NATAL & TAHUN BARU (DESEMBER 2026)",
+        "subjudul": "Klaim slot harga spesial Natal & Tahun Baru untuk Netflix 1P1U, Canva PRO EDU, dan Gemini PRO sebelum 31 Desember 2026!",
+        "badge_text": "🎄 SPESIAL NATAL & TAHUN BARU • S/D 31 DES 2026",
+        "end_time": "2026-12-31 23:59:00",
         "items": [
             {
                 "id": 1,
                 "name": "Netflix 1P1U (7 Hari)",
                 "category": "Akun Premium",
-                "badge": "🔥 Spesial Pahlawan",
+                "badge": "🎄 Spesial Nataru",
                 "original_price": 14000,
                 "discount_price": 10000,
                 "total_quota": 13,
                 "sold_quota": 7,
-                "whatsapp_text": "Halo Zippy Store, saya mau klaim Promo Pahlawan Netflix 1P1U 7 Hari (Rp 10.000)!"
+                "whatsapp_text": "Halo Zippy Store, saya mau klaim Promo Natal & Tahun Baru Netflix 1P1U 7 Hari (Rp 10.000)!"
             },
             {
                 "id": 2,
@@ -40,7 +40,7 @@ window.ZIPPY_DEFAULT_DATA = {
                 "discount_price": 8000,
                 "total_quota": 90,
                 "sold_quota": 40,
-                "whatsapp_text": "Halo Zippy Store, saya mau klaim Promo Pahlawan Canva PRO EDU 12 Bulan (Rp 8.000)!"
+                "whatsapp_text": "Halo Zippy Store, saya mau klaim Promo Natal & Tahun Baru Canva PRO EDU 12 Bulan (Rp 8.000)!"
             },
             {
                 "id": 3,
@@ -51,7 +51,7 @@ window.ZIPPY_DEFAULT_DATA = {
                 "discount_price": 50000,
                 "total_quota": 10,
                 "sold_quota": 7,
-                "whatsapp_text": "Halo Zippy Store, saya mau klaim Promo Pahlawan Gemini PRO 6 Bulan (Rp 50.000)!"
+                "whatsapp_text": "Halo Zippy Store, saya mau klaim Promo Natal & Tahun Baru Gemini PRO 6 Bulan (Rp 50.000)!"
             }
         ]
     },

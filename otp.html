@@ -69,7 +69,7 @@
   <script src="js/app.js"></script>
   <script>
     (async function () {
-      const { escHtml, formatRupiah, buildWaUrl, loadData, initReveal } = window.ZippyApp;
+      const { escHtml, formatRupiah, buildWaUrl, loadData, initReveal, payWithQris } = window.ZippyApp;
       const store = await loadData(['pengaturan', 'otp']);
       const waNum = (store.pengaturan && store.pengaturan.no_wa) || '6285177838705';
       const list = (store.otp || []).filter((p) => p.is_active !== false);
@@ -86,14 +86,20 @@
                 <span style="font-size:22px">${escHtml(p.icon || '📱')}</span>
                 <span class="fw-semibold">${escHtml(p.nama)}</span>
               </span>
-              <span class="d-flex align-items-center gap-3">
-                <span class="fw-bold" style="font-family:var(--font-display);font-size:15px">${formatRupiah(p.harga)}</span>
-                <a href="${escHtml(buildWaUrl(waNum, msg))}" target="_blank" rel="noopener" class="btn btn-sm btn-accent py-1 px-3">Order</a>
+              <span class="d-flex align-items-center gap-2">
+                <span class="fw-bold me-1" style="font-family:var(--font-display);font-size:15px">${formatRupiah(p.harga)}</span>
+                <button type="button" class="btn btn-sm btn-accent py-1 px-3 btn-qris-otp" data-otp-id="${escHtml(p.id)}">⚡ QRIS</button>
+                <a href="${escHtml(buildWaUrl(waNum, msg))}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark py-1 px-2">WA</a>
               </span>
             </li>
           `;
         }).join('');
       }
+      ul.querySelectorAll('.btn-qris-otp').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          payWithQris({ type: 'otp', otpId: btn.dataset.otpId }, btn);
+        });
+      });
       initReveal();
     })();
   </script>

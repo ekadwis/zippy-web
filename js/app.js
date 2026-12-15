@@ -374,6 +374,52 @@
     }
   });
 
+  async function payWithQris(payload, triggerBtn) {
+    if (window.location.protocol === 'file:') {
+      alert('Pembayaran QRIS otomatis hanya aktif saat website dijalankan lewat server (http/https). Silakan gunakan tombol Order WhatsApp untuk pemesanan manual.');
+      return;
+    }
+
+    const originalHtml = triggerBtn ? triggerBtn.innerHTML : '';
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.innerHTML = '⏳ Memproses...';
+    }
+
+    try {
+      const res = await fetch('/api/create-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || !data.ok) {
+        alert(data.error || 'Gagal membuat tagihan QRIS. Silakan coba lagi atau order via WhatsApp.');
+        return;
+      }
+
+      if (data.order_id) {
+        try {
+          localStorage.setItem('zippy_last_order_id', data.order_id);
+        } catch (_) { /* ignore */ }
+      }
+
+      if (data.payment_link_url) {
+        window.location.href = data.payment_link_url;
+      } else {
+        window.location.href = 'payment-status.html?order_id=' + encodeURIComponent(data.order_id);
+      }
+    } catch (err) {
+      alert('Gagal terhubung ke server pembayaran. Silakan gunakan tombol WhatsApp atau coba lagi.');
+    } finally {
+      if (triggerBtn) {
+        triggerBtn.disabled = false;
+        triggerBtn.innerHTML = originalHtml;
+      }
+    }
+  }
+
   window.ZippyApp = {
     escHtml,
     formatRupiah,
@@ -383,6 +429,7 @@
     loadData,
     initReveal,
     hitungHargaSosmed,
-    hydrateDynamicLinks
+    hydrateDynamicLinks,
+    payWithQris
   };
 })();

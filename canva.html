@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Order Canva PRO EDU — Zippy Store</title>
-  <meta name="description" content="Pesan Canva PRO EDU resmi (AEZ Team) bergaransi mulai Rp 3.000 via invite email di Zippy Store.">
+  <meta name="description"
+    content="Pesan Canva PRO EDU resmi (AEZ Team) bergaransi mulai Rp 3.000 via invite email di Zippy Store.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="shortcut icon" href="favicon.ico">
 
@@ -12,7 +14,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .durasi-card {
@@ -21,16 +25,19 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
+
     .durasi-card:hover {
       background: #f0fdf4;
       transform: translateY(-2px);
     }
+
     .durasi-card.selected-durasi {
       background: #dcfce7;
       box-shadow: 4px 4px 0px #18181b;
     }
   </style>
 </head>
+
 <body data-page="canva">
 
   <div id="site-navbar"></div>
@@ -56,7 +63,8 @@
           </div>
           <h1 class="display-6 fw-bold mb-2">Order Canva PRO EDU</h1>
           <p class="text-muted-2 mb-0">
-            Akses jutaan template premium, background remover, brand kit, dan elemen pro langsung di akun Canva pribadimu. Pilih durasi, masukkan email Canva kamu, lalu konfirmasi pesanan via WhatsApp!
+            Akses jutaan template premium, background remover, brand kit, dan elemen pro langsung di akun Canva
+            pribadimu. Pilih durasi, masukkan email Canva kamu, lalu konfirmasi pesanan via WhatsApp!
           </p>
         </div>
       </div>
@@ -75,19 +83,24 @@
               </div>
 
               <div class="mb-4">
-                <label class="form-label fw-bold" for="customer_email">2. Masukkan Email Akun Canva Kamu <span class="text-danger">*</span></label>
+                <label class="form-label fw-bold" for="customer_email">2. Masukkan Email Akun Canva Kamu <span
+                    class="text-danger">*</span></label>
                 <div class="input-group">
                   <span class="input-group-text bg-light">📧</span>
-                  <input type="email" id="customer_email" class="form-control" placeholder="contoh: akunanda@gmail.com" required>
+                  <input type="email" id="customer_email" class="form-control" placeholder="contoh: akunanda@gmail.com"
+                    required>
                 </div>
                 <div class="form-text small text-muted-2">
-                  Undangan join <strong><span id="lblTeamName">AEZ Team</span></strong> akan dikirimkan ke email ini setelah pembayaran. Pastikan tidak salah ketik!
+                  Undangan join <strong><span id="lblTeamName">AEZ Team</span></strong> akan dikirimkan ke email ini
+                  setelah pembayaran. Pastikan tidak salah ketik!
                 </div>
               </div>
 
               <div class="mb-4">
-                <label class="form-label fw-bold" for="catatan_canva">3. Catatan Tambahan <small class="text-muted fw-normal">(Opsional)</small></label>
-                <input type="text" id="catatan_canva" class="form-control" placeholder="Contoh: Perpanjangan / Akun baru">
+                <label class="form-label fw-bold" for="catatan_canva">3. Catatan Tambahan <small
+                    class="text-muted fw-normal">(Opsional)</small></label>
+                <input type="text" id="catatan_canva" class="form-control"
+                  placeholder="Contoh: Perpanjangan / Akun baru">
               </div>
 
               <div class="p-3 rounded-3 mb-4" style="background:#f8fafc;border:2px solid #18181b">
@@ -102,13 +115,20 @@
                 <hr class="my-2">
                 <div class="d-flex justify-content-between align-items-center">
                   <span class="fw-bold">Total Pembayaran:</span>
-                  <span class="fs-4 fw-bold text-success" style="font-family:var(--font-display)" id="txtRingkasanTotal">Rp 0</span>
+                  <span class="fs-4 fw-bold text-success" style="font-family:var(--font-display)"
+                    id="txtRingkasanTotal">Rp 0</span>
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-accent w-100 py-3 fw-bold fs-6" style="background:#25D366;color:#18181b">
-                💬 Pesan Canva PRO EDU via WhatsApp
-              </button>
+              <div class="d-grid gap-2">
+                <button type="button" id="btnCanvaQris" class="btn btn-accent w-100 py-3 fw-bold"
+                  style="background:var(--accent-app)">
+                  ⚡ Bayar QRIS Otomatis
+                </button>
+                <button type="submit" class="btn btn-outline-dark w-100 py-2 fw-bold">
+                  💬 Pesan Canva PRO EDU via WhatsApp
+                </button>
+              </div>
             </form>
           </div>
         </div>
@@ -126,7 +146,8 @@
               <div>
                 <strong class="text-dark d-block">1. AKTIVASI (JOIN TEAM)</strong>
                 • Silakan cek email yang didaftarkan / link undangan dari admin untuk accept join team.<br>
-                • Pastikan nama tim adalah <strong>"<span id="tncTeamName">AEZ Team</span>"</strong> (khusus pemesanan Canva PRO EDU).
+                • Pastikan nama tim adalah <strong>"<span id="tncTeamName">AEZ Team</span>"</strong> (khusus pemesanan
+                Canva PRO EDU).
               </div>
               <div>
                 <strong class="text-dark d-block">2. KLAIM GARANSI &amp; BUKTI LOGIN</strong>
@@ -140,11 +161,13 @@
               <div>
                 <strong class="text-dark d-block">4. WAJIB BACKUP DESAIN / FILE</strong>
                 • Pastikan selalu backup berkala dan download file/project setelah selesai membuat desain.<br>
-                • Jika masa aktif habis dan akun sudah di-kick dari team, akun TIDAK BISA join kembali ke tim tersebut kecuali melakukan pembelian/order ulang. Segala kehilangan file/desain di luar tanggung jawab admin.
+                • Jika masa aktif habis dan akun sudah di-kick dari team, akun TIDAK BISA join kembali ke tim tersebut
+                kecuali melakukan pembelian/order ulang. Segala kehilangan file/desain di luar tanggung jawab admin.
               </div>
               <div>
                 <strong class="text-dark d-block">5. PERPANJANGAN (RENEW / PPJ)</strong>
-                • Perpanjangan masa aktif wajib konfirmasi minimal H-7 sebelum masa aktif habis jika ingin tetap berada di team yang sama.
+                • Perpanjangan masa aktif wajib konfirmasi minimal H-7 sebelum masa aktif habis jika ingin tetap berada
+                di team yang sama.
               </div>
               <div>
                 <strong class="text-dark d-block">6. KHUSUS CANVA ADMIN (HEAD)</strong>
@@ -169,7 +192,7 @@
   <script src="js/app.js"></script>
   <script>
     (async function () {
-      const { escHtml, formatRupiah, buildWaUrl, loadData, initReveal } = window.ZippyApp;
+      const { escHtml, formatRupiah, buildWaUrl, loadData, initReveal, payWithQris } = window.ZippyApp;
       const store = await loadData(['pengaturan', 'premium']);
       const waAdmin = (store.pengaturan && store.pengaturan.no_wa) || '6285177838705';
       const teamName = (store.pengaturan && store.pengaturan.canva_team_name) || 'AEZ Team';
@@ -229,6 +252,26 @@
 
       refreshSummary();
 
+      document.getElementById('btnCanvaQris').addEventListener('click', function () {
+        const email = document.getElementById('customer_email').value.trim();
+        const catatan = document.getElementById('catatan_canva').value.trim();
+        if (!email) {
+          alert('Harap masukkan email akun Canva kamu terlebih dahulu!');
+          document.getElementById('customer_email').focus();
+          return;
+        }
+        const checked = document.querySelector('input[name="paket_idx"]:checked');
+        const idx = checked ? parseInt(checked.value, 10) : 0;
+        const slug = (canvaProd && canvaProd.slug) || 'canva-pro-edu';
+        payWithQris({
+          type: 'premium',
+          productSlug: slug,
+          durasiIndex: idx,
+          customerEmail: email,
+          note: catatan
+        }, this);
+      });
+
       document.getElementById('formCanvaOrder').addEventListener('submit', (e) => {
         e.preventDefault();
         const email = document.getElementById('customer_email').value.trim();
@@ -255,4 +298,5 @@
     })();
   </script>
 </body>
+
 </html>

@@ -1,0 +1,12 @@
+{
+  "name": "zippystore-web",
+  "version": "1.0.0",
+  "description": "Zippy Store static website + lightweight Node.js Sumopod payment gateway",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

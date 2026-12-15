@@ -1,0 +1,9 @@
+# Konfigurasi Caddy untuk Zippy Store (HTTPS Otomatis + Reverse Proxy ke Node.js)
+# Ganti zippystore.my.id dengan domain Anda jika berbeda.
+
+zippystore.my.id, www.zippystore.my.id {
+	encode gzip zstd
+
+	# Teruskan semua request API & file statis ke Node.js (atau Caddy bisa serve statis)
+	reverse_proxy localhost:3000
+}

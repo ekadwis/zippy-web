@@ -1,0 +1,14 @@
+# Environment & Secrets (JANGAN PERNAH COMMIT KE GITHUB!)
+.env
+.env.local
+.env.*.local
+
+# Logs & Runtime Data
+logs/
+stock/akun.json
+*.log
+
+# Dependencies & OS
+node_modules/
+.DS_Store
+Thumbs.db
