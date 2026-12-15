@@ -4,6 +4,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { exec } = require('child_process');
 const { URL } = require('url');
 const { resolveOrder } = require('./lib/pricing');
 const { checkStockAvailability, fulfillOrder, getFulfillmentByOrderId } = require('./lib/fulfillment');
@@ -43,6 +44,7 @@ const SUMOPOD_API_KEY = process.env.SUMOPOD_API_KEY || '';
 const SUMOPOD_WEBHOOK_TOKEN = process.env.SUMOPOD_WEBHOOK_TOKEN || '';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
+const GITHUB_WEBHOOK_SECRET = process.env.GITHUB_WEBHOOK_SECRET || '';
 
 const LOGS_DIR = path.join(__dirname, 'logs');
 const ORDERS_LOG = path.join(LOGS_DIR, 'orders.jsonl');
@@ -408,6 +410,61 @@ function serveStaticFile(req, res, parsedUrl) {
   fs.createReadStream(filePath).pipe(res);
 }
 
+async function handleGithubWebhook(req, res) {
+  if (!GITHUB_WEBHOOK_SECRET) {
+    return sendJson(res, 503, { ok: false, error: 'GITHUB_WEBHOOK_SECRET belum diatur.' });
+  }
+
+  let rawBody = '';
+  try {
+    rawBody = await readRequestBody(req, 2 * 1024 * 1024);
+  } catch (_) {
+    return sendJson(res, 400, { ok: false, error: 'Payload tidak valid.' });
+  }
+
+  const sig = String(req.headers['x-hub-signature-256'] || '');
+  const expected = 'sha256=' + crypto.createHmac('sha256', GITHUB_WEBHOOK_SECRET).update(rawBody).digest('hex');
+  if (!timingSafeEqualStr(sig, expected)) {
+    return sendJson(res, 401, { ok: false, error: 'Invalid GitHub signature.' });
+  }
+
+  const event = String(req.headers['x-github-event'] || '');
+  if (event === 'ping') {
+    return sendJson(res, 200, { ok: true, msg: 'pong' });
+  }
+  if (event !== 'push') {
+    return sendJson(res, 200, { ok: true, ignored: true, event });
+  }
+
+  let payload = {};
+  try {
+    payload = JSON.parse(rawBody || '{}');
+  } catch (_) { /* ignore */ }
+
+  if (payload.ref && payload.ref !== 'refs/heads/main') {
+    return sendJson(res, 200, { ok: true, ignored: true, ref: payload.ref });
+  }
+
+  sendJson(res, 200, { ok: true, deploying: true });
+
+  exec('git pull origin main', { cwd: __dirname }, (err, stdout, stderr) => {
+    if (err) {
+      console.error('[Auto-Deploy] git pull gagal:', stderr || err.message);
+      sendTelegramNotification(`⚠️ <b>Auto-Deploy Gagal</b>\n<code>${stderr || err.message}</code>`);
+      return;
+    }
+    console.log('[Auto-Deploy] git pull:', stdout.trim());
+    const commitMsg = (payload.head_commit && payload.head_commit.message) || 'Update terbaru';
+    sendTelegramNotification(`🔄 <b>Auto-Deploy VPS Berhasil!</b>\n📝 Commit: ${commitMsg}\n<code>${stdout.trim()}</code>`);
+
+    if (stdout.includes('server.js') || stdout.includes('lib/')) {
+      setTimeout(() => {
+        exec('pm2 restart zippy-web', { cwd: __dirname });
+      }, 600);
+    }
+  });
+}
+
 const server = http.createServer(async (req, res) => {
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname;
@@ -426,6 +483,10 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === 'POST' && pathname === '/api/webhook/sumopod') {
     return handleWebhookSumopod(req, res);
+  }
+
+  if (req.method === 'POST' && pathname === '/api/github-webhook') {
+    return handleGithubWebhook(req, res);
   }
 
   if (req.method === 'POST' && pathname === '/api/sandbox/simulate-paid' && SUMOPOD_ENV === 'sandbox') {
