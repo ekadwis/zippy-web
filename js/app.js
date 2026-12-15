@@ -371,6 +371,19 @@
           hydrateDynamicLinks(freshSet);
         }
       });
+
+      const qrisStyle = document.createElement('style');
+      qrisStyle.textContent = '.qris-off .btn-qris-premium, .qris-off .btn-qris-otp, .qris-off .btn-qris-fs, .qris-off #btnCanvaQris, .qris-off #btnQrisSosmed { display: none !important; }';
+      document.head.appendChild(qrisStyle);
+
+      fetch('/api/health', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((h) => {
+          if (h && h.auto_qris_enabled === false) {
+            document.body.classList.add('qris-off');
+          }
+        })
+        .catch(() => {});
     }
   });
 

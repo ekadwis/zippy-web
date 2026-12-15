@@ -35,6 +35,7 @@ loadEnvFile();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const SITE_URL = (process.env.SITE_URL || `http://localhost:${PORT}`).replace(/\/+$/, '');
+const AUTO_QRIS_ENABLED = String(process.env.AUTO_QRIS_ENABLED || 'false').toLowerCase() === 'true';
 const SUMOPOD_ENV = (process.env.SUMOPOD_ENV || 'sandbox').toLowerCase();
 const SUMOPOD_BASE_URL = (
   process.env.SUMOPOD_BASE_URL ||
@@ -163,6 +164,12 @@ async function sendTelegramNotification(text) {
 }
 
 async function handleCreatePayment(req, res) {
+  if (!AUTO_QRIS_ENABLED) {
+    return sendJson(res, 503, {
+      ok: false,
+      error: 'Pembayaran QRIS otomatis sedang dinonaktifkan sementara. Silakan order via WhatsApp Admin.'
+    });
+  }
   if (!SUMOPOD_API_KEY || SUMOPOD_API_KEY.includes('isi_api_key')) {
     return sendJson(res, 503, {
       ok: false,
@@ -473,6 +480,7 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, {
       ok: true,
       env: SUMOPOD_ENV,
+      auto_qris_enabled: AUTO_QRIS_ENABLED,
       sumopod_configured: Boolean(SUMOPOD_API_KEY && !SUMOPOD_API_KEY.includes('isi_api_key'))
     });
   }
@@ -489,7 +497,7 @@ const server = http.createServer(async (req, res) => {
     return handleGithubWebhook(req, res);
   }
 
-  if (req.method === 'POST' && pathname === '/api/sandbox/simulate-paid' && SUMOPOD_ENV === 'sandbox') {
+  if (req.method === 'POST' && pathname === '/api/sandbox/simulate-paid' && SUMOPOD_ENV === 'sandbox' && AUTO_QRIS_ENABLED) {
     let body = {};
     try {
       body = JSON.parse((await readRequestBody(req)) || '{}');
