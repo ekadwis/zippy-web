@@ -1,25 +1,7 @@
 [
   {
     "id": 1,
-    "nama": "Contoh Surat Sehat",
-    "file": "https://i.postimg.cc/Z59DHtjx/image.png",
-    "kategori": "surat",
-    "link": "https://drive.google.com/file/d/1tJ2MF6_QlQJIV1VlTXBfIytbFuyN5KMC/view?usp=sharing",
-    "deskripsi": "Sampel pembuatan dokumen & surat administrasi rapi.",
-    "is_active": true
-  },
-  {
-    "id": 2,
-    "nama": "Contoh Surat Sakit",
-    "file": "img/Contoh Surat Sakit.png",
-    "kategori": "surat",
-    "link": "https://drive.google.com/file/d/1_QFI14VYixgi5_trsDaf8xWPXksvR-_k/view?usp=sharing",
-    "deskripsi": "Sampel dokumen surat keterangan sakit rapi & siap cetak.",
-    "is_active": true
-  },
-  {
-    "id": 3,
-    "nama": "Desain UI/UX Figma",
+    "nama": "Desain UI/UX Figma (4 Karya)",
     "file": "img/figma/PSSI JATENG - Web Design.png",
     "images": [
       { "src": "img/figma/PSSI JATENG - Web Design.png", "title": "PSSI JATENG — Web Design" },
@@ -27,126 +9,81 @@
       { "src": "img/figma/SEHATERA - Mobile Design.png", "title": "SEHATERA — Mobile Design" },
       { "src": "img/figma/WARKAT - Mobile Design.png", "title": "WARKAT — Mobile Design" }
     ],
-    "kategori": "tugas",
+    "kategori": "figma",
     "link": "https://drive.google.com/drive/folders/1J_XlhXY9N0D0MPSXz7v4qUGOIaGXiorD?usp=drive_link",
-    "deskripsi": "Kumpulan 4 desain UI/UX Web & Mobile App di Figma (klik untuk lihat semua).",
+    "deskripsi": "Kumpulan 4 desain UI/UX Web & Mobile App di Figma (klik untuk melihat semua screen).",
+    "is_active": true
+  },
+  {
+    "id": 2,
+    "nama": "Website Bongkaran Pro",
+    "file": "img/website/bongkaranpro-com.png",
+    "kategori": "website",
+    "link": "https://bongkaranpro.com/",
+    "deskripsi": "Website company profile & layanan jasa bongkaran profesional.",
+    "is_active": true
+  },
+  {
+    "id": 3,
+    "nama": "Website Helios Cargo",
+    "file": "img/website/helioscargo.my.id.png",
+    "kategori": "website",
+    "link": "https://helioscargo.my.id/",
+    "deskripsi": "Website company profile jasa logistik & pengiriman kargo.",
     "is_active": true
   },
   {
     "id": 4,
-    "nama": "Contoh Portfolio",
-    "file": "img/Contoh Portfolio.png",
-    "kategori": "tugas",
-    "link": "https://drive.google.com/drive/folders/1WHr3kZsBpPM1uy0219tHHBdYzSUy0uxn?usp=sharing",
-    "deskripsi": "Desain dokumen & deck portofolio profesional.",
+    "nama": "Website Mesra Site",
+    "file": "img/website/mesra.site.png",
+    "kategori": "website",
+    "link": "https://mesra.site/",
+    "deskripsi": "Landing page modern untuk layanan & portofolio digital.",
     "is_active": true
   },
   {
     "id": 5,
-    "nama": "CV ATS — Desain 1",
-    "file": "img/CV ATS - 1.jpg",
-    "kategori": "surat",
-    "link": "https://drive.google.com/drive/folders/1rWSjLucWWMoe-0_xk674R415EI-icukO?usp=drive_link",
-    "deskripsi": "Pembuatan CV ATS-friendly rapi & terstruktur.",
+    "nama": "Undangan Pernikahan Digital",
+    "file": "img/website/ekadwis.github.io-wedding-invitation.png",
+    "kategori": "website",
+    "link": "https://ekadwis.github.io/wedding-invitation/",
+    "deskripsi": "Website undangan pernikahan digital interaktif & responsif.",
     "is_active": true
   },
   {
     "id": 6,
-    "nama": "CV ATS — Desain 2",
-    "file": "img/CV ATS - 2.jpg",
-    "kategori": "surat",
-    "link": "https://drive.google.com/drive/folders/1rWSjLucWWMoe-0_xk674R415EI-icukO?usp=drive_link",
-    "deskripsi": "Pembuatan CV ATS-friendly standar HRD.",
+    "nama": "Website Ruang",
+    "file": "img/website/ekadwis.github.io-ruang.png",
+    "kategori": "website",
+    "link": "https://ekadwis.github.io/ruang/",
+    "deskripsi": "Website showcase & landing page minimalis.",
     "is_active": true
   },
   {
     "id": 7,
-    "nama": "CV Kreatif — Desain 1",
-    "file": "img/CV Creative - 1.jpg",
-    "kategori": "surat",
-    "link": "https://drive.google.com/drive/folders/19MSiReXzRjfFKHte5O5MSwyNNniseh1E?usp=drive_link",
-    "deskripsi": "Desain CV kreatif modern untuk industri kreatif & startup.",
+    "nama": "Website Luma",
+    "file": "img/website/ekadwis.github.io-luma.png",
+    "kategori": "website",
+    "link": "https://ekadwis.github.io/luma/",
+    "deskripsi": "Landing page produk modern dengan tata letak bersih.",
     "is_active": true
   },
   {
     "id": 8,
-    "nama": "CV Kreatif — Desain 2",
-    "file": "img/CV Creative - 2.jpg",
-    "kategori": "surat",
-    "link": "https://drive.google.com/drive/folders/19MSiReXzRjfFKHte5O5MSwyNNniseh1E?usp=drive_link",
-    "deskripsi": "Desain CV kreatif visual bersih & menarik.",
+    "nama": "Website Kopi Senja",
+    "file": "img/website/ekadwis.github.io-kopisenja.png",
+    "kategori": "website",
+    "link": "https://ekadwis.github.io/kopisenja/",
+    "deskripsi": "Website profil kedai kopi & katalog menu interaktif.",
     "is_active": true
   },
   {
     "id": 9,
-    "nama": "CV Kreatif — Desain 3",
-    "file": "img/CV Creative - 3.jpg",
-    "kategori": "surat",
-    "link": "https://drive.google.com/drive/folders/19MSiReXzRjfFKHte5O5MSwyNNniseh1E?usp=drive_link",
-    "deskripsi": "Desain CV kreatif layout elegan.",
-    "is_active": true
-  },
-  {
-    "id": 10,
-    "nama": "Website Bongkaran Pro",
-    "file": "img/website/bongkaranpro-com.png",
-    "kategori": "tugas",
-    "link": "https://bongkaranpro.com/",
-    "deskripsi": "Website company profile & jasa bongkaran profesional.",
-    "is_active": true
-  },
-  {
-    "id": 11,
-    "nama": "Website Helios Cargo",
-    "file": "img/website/helioscargo.my.id.png",
-    "kategori": "tugas",
-    "link": "https://helioscargo.my.id/",
-    "deskripsi": "Website jasa logistik & pengiriman kargo.",
-    "is_active": true
-  },
-  {
-    "id": 12,
-    "nama": "Website Mesra Site",
-    "file": "img/website/mesra.site.png",
-    "kategori": "tugas",
-    "link": "https://mesra.site/",
-    "deskripsi": "Website landing page & layanan digital.",
-    "is_active": true
-  },
-  {
-    "id": 13,
-    "nama": "Undangan Pernikahan Digital",
-    "file": "img/website/ekadwis.github.io-wedding-invitation.png",
-    "kategori": "tugas",
-    "link": "https://ekadwis.github.io/wedding-invitation/",
-    "deskripsi": "Website undangan pernikahan digital interaktif.",
-    "is_active": true
-  },
-  {
-    "id": 14,
-    "nama": "Website Ruang",
-    "file": "img/website/ekadwis.github.io-ruang.png",
-    "kategori": "tugas",
-    "link": "https://ekadwis.github.io/ruang/",
-    "deskripsi": "Website portofolio & showcase arsitektur/ruang.",
-    "is_active": true
-  },
-  {
-    "id": 15,
-    "nama": "Website Luma",
-    "file": "img/website/ekadwis.github.io-luma.png",
-    "kategori": "tugas",
-    "link": "https://ekadwis.github.io/luma/",
-    "deskripsi": "Website landing page modern & responsif.",
-    "is_active": true
-  },
-  {
-    "id": 16,
-    "nama": "Website Kopi Senja",
-    "file": "img/website/ekadwis.github.io-kopisenja.png",
-    "kategori": "tugas",
-    "link": "https://ekadwis.github.io/kopisenja/",
-    "deskripsi": "Website profil & menu kedai kopi.",
+    "nama": "Deck Portofolio Desain",
+    "file": "img/Contoh Portfolio.png",
+    "kategori": "figma",
+    "link": "https://drive.google.com/drive/folders/1WHr3kZsBpPM1uy0219tHHBdYzSUy0uxn?usp=sharing",
+    "deskripsi": "Perancangan tata letak portofolio digital yang bersih dan mudah dibaca.",
     "is_active": true
   }
 ]

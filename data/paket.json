@@ -1,0 +1,116 @@
+[
+  {
+    "id": "lp-starter",
+    "kategori": "Website & Landing Page",
+    "badge": "Paling Laris",
+    "icon": "🚀",
+    "nama": "Landing Page UMKM / Promo",
+    "harga": 350000,
+    "dp_harga": 175000,
+    "estimasi": "2–4 Hari Kerja",
+    "revisi": "2x Revisi Minor",
+    "deskripsi": "Cocok untuk promosi produk, jasa, atau profil usaha satu halaman yang cepat, rapi, dan langsung terhubung ke WhatsApp.",
+    "fitur": [
+      "Desain modern & responsif (HP, Tablet, Desktop)",
+      "Integrasi tombol order / konsultasi WhatsApp",
+      "Optimasi kecepatan loading & SEO dasar",
+      "Gratis bantuan upload ke hosting / GitHub Pages"
+    ],
+    "is_active": true
+  },
+  {
+    "id": "company-profile",
+    "kategori": "Website & Landing Page",
+    "badge": "Bisnis & Agensi",
+    "icon": "🏢",
+    "nama": "Website Company Profile (Multi-Halaman)",
+    "harga": 650000,
+    "dp_harga": 325000,
+    "estimasi": "4–7 Hari Kerja",
+    "revisi": "3x Revisi Desain & Konten",
+    "deskripsi": "Website resmi perusahaan atau instansi hingga 5 halaman (Beranda, Tentang, Layanan, Portofolio, Kontak).",
+    "fitur": [
+      "Hingga 5 halaman terstruktur rapi",
+      "Galeri portofolio / katalog layanan dinamis",
+      "Form kontak & peta lokasi usaha",
+      "Gratis setup SSL HTTPS & domain"
+    ],
+    "is_active": true
+  },
+  {
+    "id": "web-custom",
+    "kategori": "Web App & Custom",
+    "badge": "Full-Stack",
+    "icon": "💻",
+    "nama": "Website Custom / Toko Online / Web App",
+    "harga": 1200000,
+    "dp_harga": 500000,
+    "estimasi": "7–14 Hari Kerja",
+    "revisi": "3x Revisi + Garansi Bug 30 Hari",
+    "deskripsi": "Pembuatan sistem web custom sesuai alur bisnis Anda: katalog interaktif, kalkulator harga, integrasi payment gateway QRIS, atau dashboard.",
+    "fitur": [
+      "Arsitektur custom (HTML/JS/Node.js/PHP)",
+      "Integrasi API eksternal & payment gateway",
+      "Struktur kode bersih & dokumentasi penggunaan",
+      "Garansi perbaikan bug 30 hari setelah rilis"
+    ],
+    "is_active": true
+  },
+  {
+    "id": "uiux-figma-landing",
+    "kategori": "Desain UI/UX Figma",
+    "badge": "Desain Saja",
+    "icon": "🎨",
+    "nama": "Desain UI/UX Landing Page (Figma)",
+    "harga": 250000,
+    "dp_harga": 125000,
+    "estimasi": "2–3 Hari Kerja",
+    "revisi": "2x Revisi Desain",
+    "deskripsi": "File desain Figma siap slicing (Desktop & Mobile view) dengan komponen rapi dan tipografi modern.",
+    "fitur": [
+      "1 halaman desain high-fidelity (Desktop + Mobile)",
+      "File sumber Figma terorganisir (Auto-Layout)",
+      "Panduan warna & tipografi (Style Guide)",
+      "Siap diserahkan ke tim developer"
+    ],
+    "is_active": true
+  },
+  {
+    "id": "uiux-figma-app",
+    "kategori": "Desain UI/UX Figma",
+    "badge": "Mobile & Web App",
+    "icon": "📱",
+    "nama": "Desain UI/UX Mobile / Web App (5–8 Screen)",
+    "harga": 550000,
+    "dp_harga": 275000,
+    "estimasi": "4–7 Hari Kerja",
+    "revisi": "3x Revisi Desain",
+    "deskripsi": "Perancangan antarmuka aplikasi mobile atau dashboard web lengkap dengan prototype alur klik di Figma.",
+    "fitur": [
+      "5–8 screen high-fidelity + komponen reusable",
+      "Interactive prototype di Figma",
+      "User flow & struktur navigasi jelas",
+      "Ekspor aset SVG/PNG siap pakai"
+    ],
+    "is_active": true
+  },
+  {
+    "id": "redesign-web",
+    "kategori": "Website & Landing Page",
+    "badge": "Upgrade Tampilan",
+    "icon": "✨",
+    "nama": "Redesign & Optimasi Website Lama",
+    "harga": 400000,
+    "dp_harga": 200000,
+    "estimasi": "3–5 Hari Kerja",
+    "revisi": "2x Revisi",
+    "deskripsi": "Perbarui tampilan website lama agar lebih modern, mobile-friendly, dan cepat diakses di perangkat seluler.",
+    "fitur": [
+      "Perbaikan layout responsif di semua ukuran layar",
+      "Peningkatan estetika & keterbacaan konten",
+      "Optimasi aset gambar & performa muat halaman",
+      "Tanpa menghilangkan konten penting Anda"
+    ],
+    "is_active": true
+  }
+]

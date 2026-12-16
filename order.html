@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Brief Pemesanan — Zippy Store</title>
+  <meta name="description" content="Kirim brief pembuatan website, landing page, atau desain UI/UX Figma Anda ke Zippy Store.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="order">
+
+  <div id="site-navbar"></div>
+
+  <header class="section text-center" style="padding-top:130px;padding-bottom:24px">
+    <div class="container">
+      <span class="badge-trust mb-3 reveal">BRIEF PROJECT</span>
+      <h1 class="fw-bold reveal">Mulai Project Website / UI/UX Anda</h1>
+      <p class="text-muted-2 reveal mx-auto" style="max-width:620px">
+        Isi detail kebutuhan singkat di bawah ini agar tim kami bisa langsung menyiapkan estimasi, jadwal pengerjaan, dan rancangan awal.
+      </p>
+    </div>
+  </header>
+
+  <section class="section pt-0">
+    <div class="container" style="max-width:760px">
+      <div class="zp-card p-4 p-md-5 reveal">
+        <form id="orderForm">
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-bold small" for="inpNama">Nama Anda / Nama Usaha</label>
+              <input type="text" id="inpNama" class="form-control" placeholder="Contoh: Budi / Toko Kopi Senja" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold small" for="inpWa">Nomor WhatsApp Aktif</label>
+              <input type="text" id="inpWa" class="form-control" placeholder="Contoh: 081234567890" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold small" for="selPaket">Pilih Paket Layanan</label>
+            <select id="selPaket" class="form-select" required></select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold small" for="selPayType">Skema Pembayaran</label>
+            <select id="selPayType" class="form-select">
+              <option value="dp">Bayar DP Awal (50%)</option>
+              <option value="full">Bayar Lunas (100%)</option>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-bold small" for="inpBrief">Deskripsi Singkat &amp; Referensi (Opsional)</label>
+            <textarea id="inpBrief" class="form-control" rows="4" placeholder="Ceritakan konsep website/desain yang diinginkan, fitur utama, atau link referensi..."></textarea>
+          </div>
+
+          <div class="p-3 rounded-3 mb-4 d-flex justify-content-between align-items-center" style="background:#f8fafc;border:2px solid #18181b">
+            <div>
+              <div class="small text-muted-2">Estimasi Tagihan Sekarang</div>
+              <div class="small fw-bold" id="sumLabel">-</div>
+            </div>
+            <div class="h3 fw-bold mb-0 text-success" id="sumPrice">Rp 0</div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="button" id="btnOrderQris" class="btn btn-neo btn-mint py-3 qris-btn">
+              ⚡ Bayar Sekarang via QRIS
+            </button>
+            <button type="submit" class="btn btn-neo btn-wa-hero py-3">
+              💬 Kirim Brief &amp; Konsultasi via WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      const { escHtml, formatRupiah, buildWaUrl, loadJson, payWithQris, DEFAULT_SET } = window.ZippyApp;
+      const [pakets, set] = await Promise.all([
+        loadJson('data/paket.json', []),
+        loadJson('data/pengaturan.json', DEFAULT_SET)
+      ]);
+      const activePakets = pakets.filter((p) => p.is_active !== false);
+      const waNum = (set && set.no_wa) || DEFAULT_SET.no_wa;
+
+      const selPaket = document.getElementById('selPaket');
+      const selPayType = document.getElementById('selPayType');
+      const sumLabel = document.getElementById('sumLabel');
+      const sumPrice = document.getElementById('sumPrice');
+
+      selPaket.innerHTML = activePakets.map((p) =>
+        `<option value="${escHtml(p.id)}">${escHtml(p.nama)} (${formatRupiah(p.harga)})</option>`
+      ).join('');
+
+      const params = new URLSearchParams(window.location.search);
+      const preId = params.get('paket');
+      if (preId && activePakets.some((p) => p.id === preId)) {
+        selPaket.value = preId;
+      }
+
+      function refreshSummary() {
+        const p = activePakets.find((x) => x.id === selPaket.value) || activePakets[0];
+        if (!p) return null;
+        const isFull = selPayType.value === 'full';
+        const amt = isFull ? p.harga : p.dp_harga;
+        sumLabel.textContent = `${p.nama} (${isFull ? 'Lunas 100%' : 'DP Awal'})`;
+        sumPrice.textContent = formatRupiah(amt);
+        return { p, isFull, amt };
+      }
+
+      selPaket.addEventListener('change', refreshSummary);
+      selPayType.addEventListener('change', refreshSummary);
+      refreshSummary();
+
+      document.getElementById('btnOrderQris').addEventListener('click', function () {
+        const nama = document.getElementById('inpNama').value.trim();
+        const wa = document.getElementById('inpWa').value.trim();
+        const brief = document.getElementById('inpBrief').value.trim();
+        if (!nama || !wa) {
+          alert('Harap isi Nama dan Nomor WhatsApp Anda terlebih dahulu.');
+          return;
+        }
+        payWithQris({
+          paketId: selPaket.value,
+          payType: selPayType.value,
+          customerName: nama,
+          customerWa: wa,
+          brief
+        }, this);
+      });
+
+      document.getElementById('orderForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const info = refreshSummary();
+        if (!info) return;
+        const nama = document.getElementById('inpNama').value.trim();
+        const wa = document.getElementById('inpWa').value.trim();
+        const brief = document.getElementById('inpBrief').value.trim();
+
+        const msg =
+          `*BRIEF PROJECT WEBSITE / UI-UX — ZIPPY STORE*\n\n` +
+          `• *Nama/Usaha:* ${nama}\n` +
+          `• *WhatsApp:* ${wa}\n` +
+          `• *Paket:* ${info.p.nama}\n` +
+          `• *Skema:* ${info.isFull ? 'Lunas' : 'DP Awal'} (${formatRupiah(info.amt)})\n` +
+          (brief ? `• *Brief:* ${brief}\n` : '') +
+          `\nHalo Admin Zippy Store, saya ingin konsultasi & lanjutkan pengerjaan project di atas.`;
+        window.open(buildWaUrl(waNum, msg), '_blank');
+      });
+    })();
+  </script>
+</body>
+</html>

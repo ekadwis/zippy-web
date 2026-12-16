@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Website &amp; Desain UI/UX — Zippy Store</title>
+  <meta name="description" content="Kumpulan hasil karya pembuatan website, landing page, dan desain UI/UX Figma oleh Zippy Store.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="portfolio">
+
+  <div id="site-navbar"></div>
+
+  <header class="section text-center" style="padding-top:130px;padding-bottom:24px">
+    <div class="container">
+      <span class="badge-trust mb-3 reveal">SHOWCASE KARYA</span>
+      <h1 class="fw-bold reveal">Portofolio Website &amp; UI/UX</h1>
+      <p class="text-muted-2 reveal mx-auto" style="max-width:640px">
+        Sebagian karya website live dan desain UI/UX Figma yang telah kami kerjakan. Klik kartu untuk memperbesar pratinjau atau mengunjungi demo.
+      </p>
+
+      <div class="d-flex justify-content-center gap-2 flex-wrap mt-4 reveal">
+        <button type="button" class="filter-btn active" data-cat="semua">Semua Karya</button>
+        <button type="button" class="filter-btn" data-cat="website">Website &amp; Landing Page</button>
+        <button type="button" class="filter-btn" data-cat="figma">Desain UI/UX Figma</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section pt-2">
+    <div class="container">
+      <div class="row g-4" id="portGrid"></div>
+    </div>
+  </section>
+
+  <!-- Modal Lightbox -->
+  <div class="modal fade" id="portModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content" style="border:2px solid #18181b;box-shadow:6px 6px 0 #18181b;border-radius:14px">
+        <div class="modal-body p-3 position-relative text-center">
+          <button type="button" class="btn-close position-absolute top-0 end-0 m-2" data-bs-dismiss="modal"></button>
+          <img src="" alt="" id="portModalImg" style="max-height:65vh;max-width:100%;border-radius:8px;border:2px solid #18181b">
+          <div id="portModalThumbs" class="d-flex justify-content-center gap-2 flex-wrap mt-3" style="display:none"></div>
+          <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2 text-start">
+            <div>
+              <div id="portModalTitle" class="fw-bold fs-6"></div>
+              <div id="portModalDesc" class="text-muted-2 small"></div>
+            </div>
+            <a href="#" id="portModalLink" target="_blank" rel="noopener" class="btn btn-neo btn-accent px-3 py-2" style="display:none">
+              🌐 Buka Link / Demo &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      const { escHtml, loadJson, initReveal } = window.ZippyApp;
+      const items = (await loadJson('data/galeri.json', [])).filter((g) => g.is_active !== false);
+      const grid = document.getElementById('portGrid');
+      let currentCat = 'semua';
+
+      function render() {
+        const list = items.filter((g) => currentCat === 'semua' || String(g.kategori || '').toLowerCase() === currentCat);
+        grid.innerHTML = list.map((g, idx) => {
+          const multi = Array.isArray(g.images) && g.images.length > 1 ? g.images.length : 0;
+          return `
+            <div class="col-12 col-sm-6 col-lg-4 reveal">
+              <div class="port-card" data-idx="${idx}">
+                <div>
+                  <div class="position-relative">
+                    <img src="${escHtml(g.file)}" alt="${escHtml(g.nama)}" class="port-thumb" loading="lazy">
+                    ${multi ? `<span class="badge bg-warning text-dark border border-dark position-absolute top-0 start-0 m-2">🖼️ ${multi} Desain</span>` : ''}
+                  </div>
+                  <div class="p-3">
+                    <span class="badge bg-dark text-white mb-1" style="font-size:10px">${escHtml(String(g.kategori || 'Karya').toUpperCase())}</span>
+                    <h3 class="h6 fw-bold mb-1">${escHtml(g.nama)}</h3>
+                    <p class="small text-muted-2 mb-0">${escHtml(g.deskripsi || '')}</p>
+                  </div>
+                </div>
+                ${g.link ? `<div class="px-3 pb-3"><a href="${escHtml(g.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="btn btn-sm btn-outline-dark w-100 fw-bold">🔗 Buka Website / Folder &rarr;</a></div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const modalEl = document.getElementById('portModal');
+        const mImg = document.getElementById('portModalImg');
+        const mThumbs = document.getElementById('portModalThumbs');
+        const mTitle = document.getElementById('portModalTitle');
+        const mDesc = document.getElementById('portModalDesc');
+        const mLink = document.getElementById('portModalLink');
+
+        grid.querySelectorAll('.port-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const g = list[parseInt(card.dataset.idx, 10)];
+            if (!g) return;
+            const imgs = Array.isArray(g.images) && g.images.length > 0 ? g.images : [{ src: g.file, title: g.nama }];
+
+            function selectSlide(si) {
+              const sl = imgs[si] || imgs[0];
+              mImg.src = sl.src;
+              mTitle.textContent = imgs.length > 1 ? `${g.nama} — ${sl.title}` : g.nama;
+              mThumbs.querySelectorAll('button').forEach((b, bi) => {
+                b.style.borderColor = bi === si ? '#f59e0b' : '#18181b';
+              });
+            }
+
+            if (imgs.length > 1) {
+              mThumbs.style.display = 'flex';
+              mThumbs.innerHTML = imgs.map((im, si) => `
+                <button type="button" class="btn p-0" data-si="${si}" style="border:2.5px solid #18181b;border-radius:6px;overflow:hidden;width:68px;height:48px">
+                  <img src="${escHtml(im.src)}" alt="${escHtml(im.title)}" style="width:100%;height:100%;object-fit:cover">
+                </button>
+              `).join('');
+              mThumbs.querySelectorAll('button').forEach((b) => {
+                b.addEventListener('click', () => selectSlide(parseInt(b.dataset.si, 10)));
+              });
+            } else {
+              mThumbs.style.display = 'none';
+              mThumbs.innerHTML = '';
+            }
+
+            selectSlide(0);
+            mDesc.textContent = g.deskripsi || '';
+            if (g.link) {
+              mLink.href = g.link;
+              mLink.style.display = 'inline-block';
+            } else {
+              mLink.style.display = 'none';
+            }
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+          });
+        });
+
+        initReveal();
+      }
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentCat = btn.dataset.cat;
+          document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
